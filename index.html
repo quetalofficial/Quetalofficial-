@@ -2024,5 +2024,18 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
             setTimeout(() => toast.remove(), 2500);
         }
     </script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(() => {
+          console.log('Qué tal service worker registered');
+        })
+        .catch((error) => {
+          console.error('Service worker registration failed:', error);
+        });
+    });
+  }
+</script>
 </body>
 </html>
