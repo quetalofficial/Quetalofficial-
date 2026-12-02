@@ -1961,8 +1961,34 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
           const input=el('textarea');input.rows=1;input.placeholder='Message';input.maxLength=10000;
           const mediaStatus=el('p','qt-voice-indicator');const tray=el('div','qt-tray hidden');
           const notify=()=>{if(qtLiveChannel)qtLiveChannel.send({type:'broadcast',event:'message',payload:{user_id:activeUser.id}}).catch(()=>{});};
-          const post=async(message,target=rId)=>{const {error}=await sb.from('qt_messages').insert({request_id:target,sender_id:activeUser.id,body:message});if(error)throw error;notify();await refresh();};
-          let busy=false, recorder=null, stream=null, cancelled=false, alive=true, timer=null, started=0, pending=false, held=false, releasePending=false;
+const post=async(message,target=rId)=>{
+  const {data:sent,error}=await sb
+    .from('qt_messages')
+    .insert({
+      request_id:target,
+      sender_id:activeUser.id,
+      body:message
+    })
+    .select('id')
+    .single();
+
+  if(error)throw error;
+
+  notify();
+  await refresh();
+
+  if(sent?.id){
+    try{
+      const {error:pushError}=await sb.functions.invoke(
+        'send-chat-push',
+        {body:{message_id:sent.id}}
+      );
+      if(pushError)console.warn('Push notification failed:',pushError);
+    }catch(pushError){
+      console.warn('Push notification failed:',pushError);
+    }
+  }
+};          let busy=false, recorder=null, stream=null, cancelled=false, alive=true, timer=null, started=0, pending=false, held=false, releasePending=false;
           const send=icon('microphone','Record voice note',async()=>{if(busy||pending)return;if(recorder?.state==='recording'){recorder.stop();return;}if(input.value.trim()){busy=true;try{await post(input.value.trim());input.value='';update();}catch(e){mediaStatus.textContent=e.message;}finally{busy=false;}return;}await record();});send.classList.add('qt-send');
           const cameraButton=icon('camera','Camera',()=>showTray('camera'));
           const update=()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';const sending=!!input.value.trim()||recorder?.state==='recording';send.firstChild.className='fa-solid fa-'+(sending?'paper-plane':'microphone');send.setAttribute('aria-label',sending?'Send':'Record voice note');cameraButton.hidden=!!input.value.trim();};
