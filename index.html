@@ -1051,11 +1051,11 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
       function showFeed() {
           if (!activeUser) return;
 
-            
+           $('view-feed').classList.add('hidden'); 
           
             $('view-registration').classList.add('hidden');
             $('view-onboarding').classList.add('hidden');
-            $('view-feed').classList.remove('hidden');
+            $('view-home').classList.remove('hidden');
             document.body.classList.add('qt-feed-active');
             document.getElementById('quetal-install-banner').style.display = 'none';
             document.getElementById('quetal-install-guide').style.display = 'none';
