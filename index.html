@@ -1048,8 +1048,11 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
             showToast('🎉 Welcome to Qué tal!');
         }
 
-        function showFeed() {
-            if (!activeUser) return;
+      function showFeed() {
+          if (!activeUser) return;
+
+            
+          
             $('view-registration').classList.add('hidden');
             $('view-onboarding').classList.add('hidden');
             $('view-feed').classList.remove('hidden');
