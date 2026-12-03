@@ -593,7 +593,9 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
     <h2 style="font-size:24px;font-weight:bold;color:white;">Welcome to Qué tal 🌍</h2>
     <p style="color:#c4b5d5;margin-top:8px;">Connect, share and discover what's happening around the world.</p>
   </div>
-
+<button type="button" onclick="openReelsFromHome()" style="width:100%;padding:16px;border-radius:14px;background:linear-gradient(90deg,#06b6d4,#9333ea);color:white;font-size:18px;font-weight:bold;cursor:pointer;">
+  🎬 Watch Reels
+</button>
   <div style="background:#151024;border:1px solid #8033b8;border-radius:18px;padding:16px;">
     <h3 style="color:white;font-weight:bold;margin-bottom:12px;">What's on your mind?</h3>
     <textarea id="qt-home-post-text" placeholder="Share something with the world..." style="width:100%;min-height:95px;background:#090712;color:white;border:1px solid #8033b8;border-radius:12px;padding:12px;"></textarea>
@@ -1063,7 +1065,16 @@ $('view-feed').style.display = 'none';
             loadVideos();
             window.scrollTo(0, 0);
         }
+function openReelsFromHome() {
+  if (!activeUser) return;
 
+  $('view-home').classList.add('hidden');
+  $('view-feed').classList.remove('hidden');
+  $('view-feed').style.display = 'block';
+
+  loadVideos();
+  window.scrollTo(0, 0);
+}
         // Video publishing requires the SQL setup in quetal-video-setup.sql.
         let videoPreviewUrl = null;
         function toggleUploadPanel() {
