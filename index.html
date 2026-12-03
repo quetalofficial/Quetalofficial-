@@ -1051,8 +1051,7 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
       function showFeed() {
           if (!activeUser) return;
 
-           $('view-feed').classList.add('hidden'); 
-          
+$('view-feed').style.display = 'none';          
             $('view-registration').classList.add('hidden');
             $('view-onboarding').classList.add('hidden');
             $('view-home').classList.remove('hidden');
