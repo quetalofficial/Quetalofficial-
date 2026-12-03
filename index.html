@@ -1072,13 +1072,22 @@ $('view-feed').style.display = 'none';
 function openReelsFromHome() {
   if (!activeUser) return;
 
-  $('view-home').classList.add('hidden');
+ history.pushState({ quetalPage: 'reels' }, '', window.location.href);
+    $('view-home').classList.add('hidden');
   $('view-feed').classList.remove('hidden');
   $('view-feed').style.display = 'block';
 
   loadVideos();
   window.scrollTo(0, 0);
 }
+        window.addEventListener('popstate', function () {
+  if (!$('view-feed').classList.contains('hidden')) {
+    $('view-feed').classList.add('hidden');
+    $('view-feed').style.display = 'none';
+    $('view-home').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+});
         // Video publishing requires the SQL setup in quetal-video-setup.sql.
         let videoPreviewUrl = null;
         function toggleUploadPanel() {
