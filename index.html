@@ -2214,6 +2214,41 @@ async function qtShareMyStory() {
     alert('Could not publish your story: ' + error.message);
   }
 }
+
+        async function qtLoadStories() {
+  const list = document.getElementById('qt-story-list');
+  if (!list) return;
+
+  try {
+    const { data, error } = await sb
+      .from('qt_posts')
+      .select('id, content, created_at')
+      .order('created_at', { ascending: false })
+      .limit(30);
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = 'No stories yet. Be the first to post!';
+      return;
+    }
+
+    for (const post of data) {
+      const item = document.createElement('div');
+      item.style.cssText =
+        'padding:12px;margin-top:12px;background:#221a33;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;';
+      item.textContent = post.content || '';
+      list.appendChild(item);
+    }
+  } catch (error) {
+    console.error('Could not load stories:', error);
+    list.textContent = 'Could not load stories.';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', qtLoadStories);
     </script>
 </body>
 </html>
