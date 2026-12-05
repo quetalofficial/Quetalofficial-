@@ -2185,11 +2185,33 @@ async function qtShareMyStory() {
   }
 
   if (video) {
-    alert('Video publishing still needs to be connected.');
+    alert('Video publishing is not available yet.');
     return;
   }
 
-  alert('Story publishing still needs to be connected to the database.');
+  try {
+    const { data: { user }, error: authError } = await sb.auth.getUser();
+
+    if (authError || !user) {
+      alert('Please log in before posting.');
+      return;
+    }
+
+    const { error } = await sb
+      .from('qt_posts')
+      .insert({
+        user_id: user.id,
+        content: text
+      });
+
+    if (error) throw error;
+
+    textInput.value = '';
+    alert('Your story was published successfully!');
+  } catch (error) {
+    console.error('Story publishing failed:', error);
+    alert('Could not publish your story: ' + error.message);
+  }
 }
     </script>
 </body>
