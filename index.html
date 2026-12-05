@@ -2172,6 +2172,25 @@ const post=async(message,target=rId)=>{
         });
     });
   }
-</script>
+async function qtShareMyStory() {
+  const textInput = document.getElementById('qt-home-post-text');
+  const videoInput = document.getElementById('qt-home-post-video');
+
+  const text = textInput?.value.trim() || '';
+  const video = videoInput?.files?.[0];
+
+  if (!text && !video) {
+    alert('Please write a story or choose a video.');
+    return;
+  }
+
+  if (video) {
+    alert('Video publishing still needs to be connected.');
+    return;
+  }
+
+  alert('Story publishing still needs to be connected to the database.');
+}
+    </script>
 </body>
 </html>
