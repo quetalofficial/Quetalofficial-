@@ -116,6 +116,7 @@
         body.qt-feed-active #video-feed-message { top:125px; }
         /* Mobile-first immersive feed: controls float over videos instead of pushing them down. */
         body.qt-feed-active { overflow: hidden; }
+        body:not(.qt-feed-active) { overflow-y: auto !important; height: auto !important; }
         body.qt-feed-active > header, body.qt-feed-active > footer { display: none; }
         body.qt-feed-active > main { display: block; padding: 0; overflow: hidden; height: 100dvh; min-height: 0; }
         body.qt-feed-active #view-feed { display: block; position: relative; width: 100%; max-width: none; height: 100dvh; padding: 0; margin: 0; }
