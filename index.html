@@ -2186,10 +2186,13 @@ async function qtShareMyStory() {
     return;
   }
 
-  if (video) {
-    alert('Video publishing is not available yet.');
+ if (video) {
+    document.getElementById('video-file').files = videoInput.files;
+    openReelsFromHome();
+    toggleUploadPanel();
     return;
-  }
+}
+  
 
   try {
     const { data: { user }, error: authError } = await sb.auth.getUser();
