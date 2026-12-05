@@ -2189,7 +2189,7 @@ async function qtShareMyStory() {
  if (video) {
     document.getElementById('video-file').files = videoInput.files;
     openReelsFromHome();
-    toggleUploadPanel();
+    document.getElementById('upload-panel').classList.remove('hidden');
     return;
 }
   
