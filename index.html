@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="tr" class="dark">
 <head>
     <link rel="manifest" href="/manifest.webmanifest">
@@ -115,7 +115,7 @@
         body.qt-feed-active .qt-hashtag-search { position:absolute; z-index:15; top: max(74px, env(safe-area-inset-top)); left:12px; right:12px; margin:0; }
         body.qt-feed-active #video-feed-message { top:125px; }
         /* Mobile-first immersive feed: controls float over videos instead of pushing them down. */
-        body.qt-feed-active { overflow: hidden; }
+        body.qt-feed-active { overflow: auto; }
         body:not(.qt-feed-active) { overflow-y: auto !important; height: auto !important; }
         body.qt-feed-active > header, body.qt-feed-active > footer { display: none; }
         body.qt-feed-active > main { display: block; padding: 0; overflow: hidden; height: 100dvh; min-height: 0; }
