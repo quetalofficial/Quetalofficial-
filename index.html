@@ -2179,12 +2179,12 @@ const post=async(message,target=rId)=>{
 async function qtShareMyStory() {
   const textInput = document.getElementById('qt-home-post-text');
   const videoInput = document.getElementById('qt-home-post-video');
-
+const photoInput = document.getElementById('qt-home-post-photo');
   const text = textInput?.value.trim() || '';
   const video = videoInput?.files?.[0];
-
-  if (!text && !video) {
-    alert('Please write a story or choose a video.');
+const photo = photoInput?.files?.[0];
+  if (!text && !video && !photo) {
+ alert('Please write a story or choose a photo or video.');
     return;
   }
 
@@ -2204,11 +2204,19 @@ async function qtShareMyStory() {
       return;
     }
 
+   let photoUrl = null;
+   if (photo) {
+    const filePath = `${user.id}/${Date.now()}-${photo.name}`;
+    const { error: uploadError } = await sb.storage.from('story-photos').upload(filePath, photo);
+    if (uploadError) throw uploadError;
+    photoUrl = sb.storage.from('story-photos').getPublicUrl(filePath).data.publicUrl;
+    }
     const { error } = await sb
       .from('qt_posts')
       .insert({
         user_id: user.id,
-        content: text
+        content: text,
+photo_url: photoUrl
       });
 
     if (error) throw error;
