@@ -1872,7 +1872,9 @@ function openReelsFromHome() {
           form.append(head,name.wrap,bio.wrap,status.wrap,fileLab,photoCamera,photoControls,photoStatus,save);
           const videos=el('div','qt-social-card');videos.append(el('h3','font-bold','My videos'));
           const {data,error}=await sb.from('video_posts').select('id,caption,created_at').eq('user_id',activeUser.id).order('created_at',{ascending:false}).limit(30);
-          if(!error)videos.append(...(data?.length?data.map(v=>el('p','text-sm border-b border-zinc-700 py-2',v.caption)): [el('p','qt-social-mini','No uploaded videos yet.') ]));
+         const deleteVideo = async (id) => { if (!confirm('Delete this video?')) return; const {error} = await sb.from('video_posts').delete().eq('id', id).eq('user_id', activeUser.id); if (error) alert(error.message); else await qtShowMyProfile(); }; 
+        const videoRow = (v) => { const row = el('div','flex items-center justify-between border-b border-zinc-700 py-2'); row.append(el('span','text-sm',v.caption || 'Untitled video')); const btn = el('button','text-red-500','🗑️ Delete'); btn.onclick = () => deleteVideo(v.id); row.append(btn); return row; };
+         if(!error)videos.append(...(data?.length?data.map(v=>videoRow(v)): [el('p','qt-social-mini','No uploaded videos yet.') ]));
           qtSocialBody().replaceChildren(form,videos);
         }
         async function qtBlocked(uid){
