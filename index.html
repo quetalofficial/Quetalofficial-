@@ -2236,7 +2236,7 @@ photo_url: photoUrl
   try {
     const { data, error } = await sb
       .from('qt_posts')
-      .select('id, content, created_at')
+     .select('id, user_id, content, photo_url, created_at')
       .order('created_at', { ascending: false })
       .limit(30);
 
@@ -2254,6 +2254,12 @@ photo_url: photoUrl
       item.style.cssText =
         'padding:12px;margin-top:12px;background:#221a33;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;';
       item.textContent = post.content || '';
+     if (post.photo_url) {
+  const img = document.createElement('img');
+  img.src = post.photo_url;
+  img.style.cssText = 'width:100%;max-height:400px;object-fit:contain;border-radius:10px;margin-top:10px;';
+  item.appendChild(img);
+}
       list.appendChild(item);
     }
   } catch (error) {
