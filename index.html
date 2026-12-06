@@ -2250,10 +2250,13 @@ photo_url: photoUrl
     }
 
     for (const post of data) {
+     const profile = post.user_id ? await qtReadProfile(post.user_id) : null;
       const item = document.createElement('div');
       item.style.cssText =
         'padding:12px;margin-top:12px;background:#221a33;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;';
       item.textContent = post.content || '';
+     item.prepend(Object.assign(document.createElement('div'), {textContent: profile?.display_name || 'Member'}));
+     if (profile?.avatar_path) item.prepend(Object.assign(document.createElement('img'), {src: qtProfileImage(profile), style: 'width:40px;height:40px;border-radius:50%;object-fit:cover;margin-bottom:8px;'}));
      if (post.photo_url) {
   const img = document.createElement('img');
   img.src = post.photo_url;
