@@ -1871,7 +1871,7 @@ function openReelsFromHome() {
           });
           form.append(head,name.wrap,bio.wrap,status.wrap,fileLab,photoCamera,photoControls,photoStatus,save);
           const videos=el('div','qt-social-card');videos.append(el('h3','font-bold','My videos'));
-          const {data,error}=await sb.from('video_posts').select('caption,created_at').eq('user_id',activeUser.id).order('created_at',{ascending:false}).limit(30);
+          const {data,error}=await sb.from('video_posts').select('id,caption,created_at').eq('user_id',activeUser.id).order('created_at',{ascending:false}).limit(30);
           if(!error)videos.append(...(data?.length?data.map(v=>el('p','text-sm border-b border-zinc-700 py-2',v.caption)): [el('p','qt-social-mini','No uploaded videos yet.') ]));
           qtSocialBody().replaceChildren(form,videos);
         }
