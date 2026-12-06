@@ -606,7 +606,7 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
 </label>
 <input id="qt-home-post-video" type="file" accept="video/*" style="display:none;">
    <label for="qt-home-post-photo">📷 Add Photo</label>
-<input id="qt-home-post-photo" type="file" accept="image/*" style="display:none;" onchange="const p=document.getElementById('qt-photo-preview'); if(this.files[0]){p.src=URL.createObjectURL(this.files[0]);p.style.display='block';}"> 
+<input id="qt-home-post-photo" type="file" accept="image/*" style="display:none;" onchange="const p=document.getElementById('qt-photo-preview'); if(this.files[0]){p.src=URL.createObjectURL(this.files[0]);p.style.display='block';p.scrollIntoView({behavior:'smooth',block:'center'});}"> 
    <img id="qt-photo-preview" style="display:none;width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:10px;">
    <button type="button" onclick="qtShareMyStory()" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg,#00eaff,#a000ff,#ff38cf);color:white;font-weight:bold;opacity:.65;">Post</button>
   </div>
