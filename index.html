@@ -2268,7 +2268,7 @@ photo_url: photoUrl
 }
   const reactions = ['👍', '❤️', '😂', '😮', '😢', '😡'];
 const reactionBar = document.createElement('div');
-reactionBar.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;';
+reactionBar.style.cssText = 'display:none;gap:12px;flex-wrap:wrap;margin-top:12px;';
 
 reactions.forEach(emoji => {
   const btn = document.createElement('button');
@@ -2279,9 +2279,37 @@ reactions.forEach(emoji => {
       b.style.background = 'transparent';
     });
     btn.style.background = '#7c3aed';
+   reactionBar.style.display = 'none';
   };
   reactionBar.appendChild(btn);
 });
+     const likeBtn = document.createElement('button');
+likeBtn.textContent = '👍 Like';
+likeBtn.style.cssText = 'margin-top:12px;padding:8px;color:white;cursor:pointer;';
+likeBtn.onclick = () => {
+  reactionBar.style.display =
+    reactionBar.style.display === 'none' ? 'flex' : 'none';
+};
+item.appendChild(likeBtn);
+     const commentBtn = document.createElement('button');
+commentBtn.textContent = '💬 Comment';
+commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
+commentBtn.onclick = () => alert('Comments coming soon!');
+item.appendChild(commentBtn);
+
+const shareBtn = document.createElement('button');
+shareBtn.textContent = '↗️ Share';
+shareBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
+shareBtn.onclick = async () => {
+  const url = window.location.href;
+  if (navigator.share) {
+    try { await navigator.share({url}); } catch(e) {}
+  } else {
+    await navigator.clipboard.writeText(url);
+    alert('Link copied!');
+  }
+};
+item.appendChild(shareBtn);
 
 item.appendChild(reactionBar);
      list.appendChild(item);
