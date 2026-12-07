@@ -2266,13 +2266,24 @@ photo_url: photoUrl
   img.style.cssText = 'width:100%;max-height:400px;object-fit:contain;border-radius:10px;margin-top:10px;';
   item.appendChild(img);
 }
-   const likeBtn = document.createElement('button');
-likeBtn.textContent = '🤍 Like';
-likeBtn.style.cssText = 'margin-top:12px;padding:8px;color:white;';
-likeBtn.onclick = () => {
-  likeBtn.textContent = likeBtn.textContent === '🤍 Like' ? '❤️ Liked' : '🤍 Like';
-};
-item.appendChild(likeBtn);  
+  const reactions = ['👍', '❤️', '😂', '😮', '😢', '😡'];
+const reactionBar = document.createElement('div');
+reactionBar.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;';
+
+reactions.forEach(emoji => {
+  const btn = document.createElement('button');
+  btn.textContent = emoji;
+  btn.style.cssText = 'font-size:24px;padding:6px;cursor:pointer;';
+  btn.onclick = () => {
+    reactionBar.querySelectorAll('button').forEach(b => {
+      b.style.background = 'transparent';
+    });
+    btn.style.background = '#7c3aed';
+  };
+  reactionBar.appendChild(btn);
+});
+
+item.appendChild(reactionBar);
      list.appendChild(item);
     }
   } catch (error) {
