@@ -2266,7 +2266,14 @@ photo_url: photoUrl
   img.style.cssText = 'width:100%;max-height:400px;object-fit:contain;border-radius:10px;margin-top:10px;';
   item.appendChild(img);
 }
-      list.appendChild(item);
+   const likeBtn = document.createElement('button');
+likeBtn.textContent = '🤍 Like';
+likeBtn.style.cssText = 'margin-top:12px;padding:8px;color:white;';
+likeBtn.onclick = () => {
+  likeBtn.textContent = likeBtn.textContent === '🤍 Like' ? '❤️ Liked' : '🤍 Like';
+};
+item.appendChild(likeBtn);  
+     list.appendChild(item);
     }
   } catch (error) {
     console.error('Could not load stories:', error);
