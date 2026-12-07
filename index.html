@@ -2290,12 +2290,14 @@ likeBtn.onclick = () => {
   reactionBar.style.display =
     reactionBar.style.display === 'none' ? 'flex' : 'none';
 };
-item.appendChild(likeBtn);
+const actionRow = document.createElement('div');
+actionRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:12px;width:100%;';
+actionRow.appendChild(likeBtn);
      const commentBtn = document.createElement('button');
 commentBtn.textContent = '💬 Comment';
 commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
 commentBtn.onclick = () => alert('Comments coming soon!');
-item.appendChild(commentBtn);
+actionRow.appendChild(commentBtn);
 
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
@@ -2309,7 +2311,8 @@ shareBtn.onclick = async () => {
     alert('Link copied!');
   }
 };
-item.appendChild(shareBtn);
+actionRow.appendChild(shareBtn);
+item.appendChild(actionRow);
 
 item.appendChild(reactionBar);
      list.appendChild(item);
