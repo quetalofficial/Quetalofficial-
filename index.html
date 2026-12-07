@@ -2323,7 +2323,7 @@ alert('Checking comment connection');
     alert('Comment failed: ' + error.message);
   } else {
     alert('Comment posted!');
-    qtLoadStories();
+    commentsBox.style.display = 'block';
   }
 };
 actionRow.appendChild(commentBtn);
