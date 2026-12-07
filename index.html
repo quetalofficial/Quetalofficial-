@@ -2301,7 +2301,7 @@ commentBtn.onclick = async () => {
   const comment = prompt('Write your comment:');
   if (!comment || !comment.trim()) return;
 alert('Checking comment connection');
-  const { data: { user } } = await supabase.auth.getUser();
+const { data: { user } } = await supabase.auth.getSession().then(({ data }) => ({ data: { user: data.session?.user } }));
  alert('Login check finished');
   if (!user) {
     alert('Please log in to comment.');
