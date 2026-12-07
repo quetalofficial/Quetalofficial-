@@ -2302,7 +2302,7 @@ commentBtn.onclick = async () => {
   if (!comment || !comment.trim()) return;
 alert('Checking comment connection');
  window.addEventListener('unhandledrejection', e => alert('Comment error: ' + e.reason));
- const { data: { session }, error: sessionError } = await Promise.race([supabase.auth.getSession(), new Promise((_, reject) => setTimeout(() => reject(new Error('Login check timed out')), 8000))]);
+ const { data: { session }, error: sessionError } = await Promise.race([window.supabaseClient.auth.getSession(), new Promise((_, reject) => setTimeout(() => reject(new Error('Login check timed out')), 8000))]);
  alert('Login check finished');
  const user = session?.user;
   if (!user) {
