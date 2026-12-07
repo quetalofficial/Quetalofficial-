@@ -2297,7 +2297,31 @@ actionRow.appendChild(likeBtn);
      const commentBtn = document.createElement('button');
 commentBtn.textContent = '💬 Comment';
 commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
-commentBtn.onclick = () => alert('Comments coming soon!');
+commentBtn.onclick = async () => {
+  const comment = prompt('Write your comment:');
+  if (!comment || !comment.trim()) return;
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    alert('Please log in to comment.');
+    return;
+  }
+
+  const { error } = await supabase
+    .from('qt_comments')
+    .insert({
+      post_id: post.id,
+      user_id: user.id,
+      content: comment.trim()
+    });
+
+  if (error) {
+    alert('Comment failed: ' + error.message);
+  } else {
+    alert('Comment posted!');
+    qtLoadStories();
+  }
+};
 actionRow.appendChild(commentBtn);
 
 const shareBtn = document.createElement('button');
