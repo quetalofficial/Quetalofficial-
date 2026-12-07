@@ -2298,6 +2298,7 @@ actionRow.appendChild(likeBtn);
 commentBtn.textContent = '💬 Comment';
 commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
 commentBtn.onclick = async () => {
+ commentsBox.style.display = 'block';
   const comment = prompt('Write your comment:');
   if (!comment || !comment.trim()) return;
 alert('Checking comment connection');
@@ -2420,6 +2421,7 @@ function openVideoShareModal(item) {
   openVideoShareModal(item);
 };
 actionRow.appendChild(shareBtn);
+ commentsBox.style.display = 'none';   
      item.appendChild(commentsBox);
 item.appendChild(actionRow);
 
