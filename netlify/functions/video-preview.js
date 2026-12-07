@@ -32,14 +32,26 @@ exports.handler = async (event) => {
     });
 
     if (response.ok) {
-      const posts = await response.json();
-      const post = posts[0];
-      if (post) {
-        title = String(post.caption || post.title || title).slice(0, 120);
-        const candidate = post.thumbnail_url || post.poster_url || post.image_url || "";
-        if (/^https:\/\//i.test(candidate)) image = candidate;
+     let posts = await response.json();
+      let post = posts[0];
+      if (!post) {
+        const altUrl = SUPABASE_URL + "/rest/v1/qt_posts?id=eq." + encodeURIComponent(id) + "&select=*";
+        const altRes = await fetch(altUrl, {
+          headers: {
+            apikey: process.env.SUPABASE_ANON_KEY || "",
+            Authorization: "Bearer " + (process.env.SUPABASE_ANON_KEY || "")
+          }
+        });
+        if (altRes.ok) {
+          const altPosts = await altRes.json();
+          post = altPosts[0];
+        }
       }
-    }
+      if (post) {
+        title = String(post.caption || post.body || post.title || title).slice(0, 120);
+        const candidate = post.thumbnail_url || post.poster_url || post.image_url || post.media_path || post.video_url || "";
+        if (/^https:\/\/\S+/i.test(candidate)) image = candidate;
+      }
   } catch (error) {
     console.log("Preview lookup unavailable");
   }
