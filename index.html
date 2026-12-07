@@ -2310,7 +2310,7 @@ alert('Checking comment connection');
     return;
   }
 
-  const { error } = await supabase
+  const { error } = await sb
     .from('qt_comments')
     .insert({
       post_id: post.id,
