@@ -2326,7 +2326,21 @@ alert('Checking comment connection');
   }
 };
 actionRow.appendChild(commentBtn);
+const commentsBox = document.createElement('div');
+commentsBox.style.cssText = 'color:white;padding:10px;font-size:14px;';
+commentsBox.textContent = 'Loading comments...';
 
+sb.from('qt_comments')
+  .select('content')
+  .eq('post_id', post.id)
+  .then(({ data, error }) => {
+    commentsBox.textContent = error
+      ? 'Could not load comments'
+      : data?.length
+        ? data.map(c => '💬 ' + c.content).join('\n')
+        : 'No comments yet';
+    commentsBox.style.whiteSpace = 'pre-line';
+  });
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
 shareBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
@@ -2406,6 +2420,7 @@ function openVideoShareModal(item) {
   openVideoShareModal(item);
 };
 actionRow.appendChild(shareBtn);
+     item.appendChild(commentsBox);
 item.appendChild(actionRow);
 
 item.appendChild(reactionBar);
