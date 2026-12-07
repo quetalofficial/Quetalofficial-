@@ -2298,7 +2298,7 @@ actionRow.appendChild(likeBtn);
 commentBtn.textContent = '💬 Comment';
 commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
 commentBtn.onclick = async () => {
- 
+ commentsBox.style.display = commentsBox.style.display === 'none' ? 'block' : 'none';
   const comment = prompt('Write your comment:');
   if (!comment || !comment.trim()) return;
 alert('Checking comment connection');
