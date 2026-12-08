@@ -2388,8 +2388,10 @@ if (error) {
     card.appendChild(actions);
    if (data.indexOf(c) >= 2) card.style.display = 'none';
    commentsBox.appendChild(card);
+  });
+}
+});
 
-     
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
 shareBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
@@ -2475,8 +2477,7 @@ item.appendChild(actionRow);
 item.appendChild(commentsBox);
 item.appendChild(reactionBar);
      list.appendChild(item);
-  });
-}
+  }
   } catch (error) {
     console.error('Could not load stories:', error);
     list.textContent = 'Could not load stories.';
