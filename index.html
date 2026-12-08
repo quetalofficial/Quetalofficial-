@@ -1066,7 +1066,7 @@ $('view-feed').style.display = 'none';
             $('view-registration').classList.add('hidden');
             $('view-onboarding').classList.add('hidden');
             $('view-home').classList.remove('hidden');
-            document.body.classList.add('qt-feed-active');
+            document.body.classList.remove('qt-feed-active');
             document.getElementById('quetal-install-banner').style.display = 'none';
             document.getElementById('quetal-install-guide').style.display = 'none';
             $('feed-welcome').textContent = 'Signed in as ' + (activeUser.user_metadata?.username || activeUser.email || 'Qué tal member');
