@@ -2333,15 +2333,38 @@ commentsBox.style.cssText = 'color:white;padding:10px;font-size:14px;';
 commentsBox.textContent = 'Loading comments...';
 
 sb.from('qt_comments')
-  .select('content')
+ .select('id, user_id, content, parent_id')
   .eq('post_id', post.id)
   .then(({ data, error }) => {
-    commentsBox.textContent = error
-      ? 'Could not load comments'
-      : data?.length
-        ? data.map(c => '💬 ' + c.content).join('\n')
-        : 'No comments yet';
-    commentsBox.style.whiteSpace = 'pre-line';
+ commentsBox.textContent = '';
+if (error) {
+  commentsBox.textContent = 'Could not load comments';
+} else if (!data?.length) {
+  commentsBox.textContent = 'No comments yet';
+} else {
+  data.forEach(c => {
+    const card = document.createElement('div');
+    card.style.cssText = 'padding:12px;border-bottom:1px solid #555;';
+
+    const message = document.createElement('div');
+    message.textContent = '💬 ' + c.content;
+    card.appendChild(message);
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'margin-top:8px;display:flex;gap:20px;';
+
+    const reply = document.createElement('button');
+    reply.textContent = 'Reply';
+    actions.appendChild(reply);
+
+    const like = document.createElement('button');
+    like.textContent = '♡ Like';
+    actions.appendChild(like);
+
+    card.appendChild(actions);
+    commentsBox.appendChild(card);
+  });
+}
   });
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
