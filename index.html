@@ -2388,20 +2388,7 @@ if (error) {
     card.appendChild(actions);
    if (data.indexOf(c) >= 2) card.style.display = 'none';
    commentsBox.appendChild(card);
- if (data.length > 2) {
-  const moreBtn = document.createElement('button');
-  moreBtn.textContent = 'View more comments (' + (data.length - 2) + ')';
-  moreBtn.onclick = () => {
-    data.slice(2).forEach(c => {
-      const card = [...commentsBox.children].find(el => el.dataset.commentId === String(c.id));
-      if (card) card.style.display = '';
-    });
-    moreBtn.remove();
-  };
-  commentsBox.appendChild(moreBtn);
-}     });
-}
-  });
+
      
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
