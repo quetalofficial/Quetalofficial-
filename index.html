@@ -2239,7 +2239,7 @@ photo_url: photoUrl
   try {
     const { data, error } = await sb
       .from('qt_posts')
-     .select('id, user_id, content, photo_url, created_at')
+     .select('id, user_id, content, created_at')
       .order('created_at', { ascending: false })
       .limit(30);
 
@@ -2475,7 +2475,7 @@ item.appendChild(actionRow);
 item.appendChild(commentsBox);
 item.appendChild(reactionBar);
      list.appendChild(item);
-  });
+  }
 
   } catch (error) {
     console.error('Could not load stories:', error);
