@@ -2298,9 +2298,10 @@ actionRow.appendChild(likeBtn);
 commentBtn.textContent = '💬 Comment';
 commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
 commentBtn.onclick = async () => {
- commentsBox.style.display = commentsBox.style.display === 'none' ? 'block' : 'none';
+commentsBox.style.display = 'block';
   const comment = prompt('Write your comment:');
   if (!comment || !comment.trim()) return;
+  
 alert('Checking comment connection');
  window.addEventListener('unhandledrejection', e => alert('Comment error: ' + e.reason));
  const { data: { session }, error: sessionError } = await Promise.race([sb.auth.getSession(), new Promise((_, reject) => setTimeout(() => reject(new Error('Login check timed out')), 8000))]);
@@ -2323,7 +2324,7 @@ alert('Checking comment connection');
     alert('Comment failed: ' + error.message);
   } else {
     alert('Comment posted!');
-    commentsBox.style.display = 'block';
+ commentsBox.style.display = 'none';
   }
 };
 actionRow.appendChild(commentBtn);
@@ -2422,9 +2423,9 @@ function openVideoShareModal(item) {
 };
 actionRow.appendChild(shareBtn);
  commentsBox.style.display = 'none';   
-     item.appendChild(commentsBox);
+     
 item.appendChild(actionRow);
-
+item.appendChild(commentsBox);
 item.appendChild(reactionBar);
      list.appendChild(item);
     }
