@@ -2355,6 +2355,29 @@ if (error) {
 
     const reply = document.createElement('button');
     reply.textContent = 'Reply';
+   reply.onclick = async () => {
+  const text = prompt('Write your reply:');
+  if (!text || !text.trim()) return;
+
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) {
+    alert('Please log in to reply');
+    return;
+  }
+
+  const { error } = await sb.from('qt_comments').insert({
+    post_id: post.id,
+    user_id: user.id,
+    parent_id: c.id,
+    content: text.trim()
+  });
+
+  if (error) alert('Reply failed: ' + error.message);
+  else {
+    alert('Reply posted!');
+    qtLoadStories();
+  }
+};
     actions.appendChild(reply);
 
     const like = document.createElement('button');
