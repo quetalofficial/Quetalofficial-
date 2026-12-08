@@ -2388,10 +2388,7 @@ if (error) {
     card.appendChild(actions);
    if (data.indexOf(c) >= 2) card.style.display = 'none';
    commentsBox.appendChild(card);
-  });
-}
-  });
-  if (data.length > 2) {
+ if (data.length > 2) {
   const moreBtn = document.createElement('button');
   moreBtn.textContent = 'View more comments (' + (data.length - 2) + ')';
   moreBtn.onclick = () => {
@@ -2402,7 +2399,10 @@ if (error) {
     moreBtn.remove();
   };
   commentsBox.appendChild(moreBtn);
-}   
+}     });
+}
+  });
+     
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
 shareBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
