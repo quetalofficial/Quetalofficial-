@@ -2298,33 +2298,21 @@ actionRow.appendChild(likeBtn);
 commentBtn.textContent = '💬 Comment';
 commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
 commentBtn.onclick = async () => {
-commentsBox.style.display = 'block';
+  commentsBox.style.display = 'block';
+  await refreshStoryComments();
   const comment = prompt('Write your comment:');
   if (!comment || !comment.trim()) return;
-  
-alert('Checking comment connection');
- window.addEventListener('unhandledrejection', e => alert('Comment error: ' + e.reason));
- const { data: { session }, error: sessionError } = await Promise.race([sb.auth.getSession(), new Promise((_, reject) => setTimeout(() => reject(new Error('Login check timed out')), 8000))]);
- alert('Login check finished');
- const user = session?.user;
-  if (!user) {
-    alert('Please log in to comment.');
-    return;
-  }
-
-  const { error } = await sb
-    .from('qt_comments')
-    .insert({
-      post_id: post.id,
-      user_id: user.id,
-      content: comment.trim()
+  try {
+    const { data: { user }, error: authError } = await sb.auth.getUser();
+    if (authError) throw authError;
+    if (!user) { alert('Please log in to comment.'); return; }
+    const { error } = await sb.from('qt_comments').insert({
+      post_id: post.id, user_id: user.id, content: comment.trim()
     });
-
-  if (error) {
+    if (error) throw error;
+    await refreshStoryComments();
+  } catch (error) {
     alert('Comment failed: ' + error.message);
-  } else {
-    alert('Comment posted!');
- commentsBox.style.display = 'none';
   }
 };
 actionRow.appendChild(commentBtn);
@@ -2332,13 +2320,14 @@ const commentsBox = document.createElement('div');
 commentsBox.style.cssText = 'color:white;padding:10px;font-size:14px;';
 commentsBox.textContent = 'Loading comments...';
 
-sb.from('qt_comments')
+async function refreshStoryComments() {
+  commentsBox.textContent = 'Loading comments...';
+const { data, error } = await sb.from('qt_comments')
  .select('id, user_id, content, parent_id')
-  .eq('post_id', post.id)
-  .then(({ data, error }) => {
+ .eq('post_id', post.id);
  commentsBox.textContent = '';
 if (error) {
-  commentsBox.textContent = 'Could not load comments';
+  commentsBox.textContent = 'Could not load comments: ' + error.message;
 } else if (!data?.length) {
   commentsBox.textContent = 'No comments yet';
 } else {
@@ -2376,7 +2365,7 @@ if (error) {
   if (error) alert('Reply failed: ' + error.message);
   else {
     alert('Reply posted!');
-    qtLoadStories();
+    await refreshStoryComments();
   }
 };
     actions.appendChild(reply);
@@ -2390,7 +2379,7 @@ if (error) {
    commentsBox.appendChild(card);
   });
 }
-});
+}
 
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
