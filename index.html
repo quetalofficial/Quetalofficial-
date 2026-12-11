@@ -2331,10 +2331,11 @@ if (error) {
 } else if (!data?.length) {
   commentsBox.textContent = 'No comments yet';
 } else {
-  data.forEach(c => {
+ data.sort((a, b) => Number(!!a.parent_id) - Number(!!b.parent_id)).forEach(c => {
     const card = document.createElement('div');
    card.dataset.commentId = String(c.id);
     card.style.cssText = 'padding:12px;border-bottom:1px solid #555;';
+   if (c.parent_id) card.style.marginLeft = '28px';
 
     const message = document.createElement('div');
     message.textContent = '💬 ' + c.content;
@@ -2375,6 +2376,14 @@ if (error) {
     actions.appendChild(like);
 
     card.appendChild(actions);
+  
+if (c.parent_id) {
+  const parentCard = commentsBox.querySelector(`[data-comment-id="${c.parent_id}"]`);
+  if (parentCard) {
+    parentCard.appendChild(card);
+    return;
+  }
+}  
   
    commentsBox.appendChild(card);
   });
