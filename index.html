@@ -2368,7 +2368,28 @@ if (error) {
     const reply = document.createElement('button');
     reply.textContent = 'Reply';
    reply.onclick = async () => {
-  const text = prompt('Write your reply:');
+ const text = await new Promise(resolve => {
+  const input = document.createElement('input');
+  input.placeholder = 'Write a reply...';
+  input.style.cssText = 'flex:1;min-width:0;padding:12px;border-radius:8px;color:black;background:white;';
+
+  const postBtn = document.createElement('button');
+  postBtn.textContent = 'Post Reply';
+  postBtn.style.cssText = 'padding:12px;cursor:pointer;';
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:12px;';
+  bar.append(input, postBtn);
+  card.appendChild(bar);
+  input.focus();
+
+  postBtn.onclick = () => {
+    const replyText = input.value.trim();
+    if (!replyText) return;
+    bar.remove();
+    resolve(replyText);
+  };
+});
   if (!text || !text.trim()) return;
 
   const { data: { user } } = await sb.auth.getUser();
