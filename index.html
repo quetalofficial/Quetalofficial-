@@ -2352,7 +2352,13 @@ if (error) {
 } else if (!data?.length) {
   commentsBox.textContent = 'No comments yet';
 } else {
- data.sort((a, b) => Number(!!a.parent_id) - Number(!!b.parent_id)).forEach(c => {
+const sortedComments = data.sort((a, b) => Number(!!a.parent_id) - Number(!!b.parent_id));
+const topComments = sortedComments.filter(c => !c.parent_id);
+let visibleComments = 3;
+
+function renderComments() {
+  commentsBox.textContent = '';
+  topComments.slice(0, visibleComments).forEach(c => {
     const card = document.createElement('div');
    card.dataset.commentId = String(c.id);
     card.style.cssText = 'padding:12px;border-bottom:1px solid #555;';
@@ -2380,13 +2386,14 @@ if (error) {
   const bar = document.createElement('div');
   bar.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:12px;';
   bar.append(input, postBtn);
-  card.appendChild(bar);
+  commentsBox.appendChild(bar);
   input.focus();
 
   postBtn.onclick = () => {
     const replyText = input.value.trim();
     if (!replyText) return;
-    bar.remove();
+   input.disabled = true;
+postBtn.disabled = true;
     resolve(replyText);
   };
 });
@@ -2407,8 +2414,10 @@ if (error) {
 
   if (error) alert('Reply failed: ' + error.message);
   else {
-    alert('Reply posted!');
+   
     await refreshStoryComments();
+
+   
   }
 };
     actions.appendChild(reply);
@@ -2429,8 +2438,33 @@ if (c.parent_id) {
   
    commentsBox.appendChild(card);
   });
+sortedComments.filter(c => c.parent_id).forEach(c => {
+    const parentCard = commentsBox.querySelector(
+      `[data-comment-id="${c.parent_id}"]`
+    );
+    if (parentCard) {
+      const replyCard = document.createElement('div');
+      replyCard.style.cssText = 'padding:10px;margin-left:28px;border-top:1px solid #555;';
+      replyCard.textContent = '💬 ' + c.content;
+      parentCard.appendChild(replyCard);
+    }
+  });
+
+  if (visibleComments < topComments.length) {
+    const loadMore = document.createElement('button');
+    loadMore.textContent = 'Load More Comments';
+    loadMore.style.cssText = 'display:block;margin:12px auto;padding:10px 18px;cursor:pointer;';
+    loadMore.onclick = () => {
+      visibleComments += 3;
+      renderComments();
+    };
+    commentsBox.appendChild(loadMore);
+  }
 }
+
+renderComments();
 }
+
 
 const shareBtn = document.createElement('button');
 shareBtn.textContent = '↗️ Share';
