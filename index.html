@@ -2300,7 +2300,28 @@ commentBtn.style.cssText = 'margin-left:16px;padding:8px;color:white;';
 commentBtn.onclick = async () => {
   commentsBox.style.display = 'block';
   await refreshStoryComments();
-  const comment = prompt('Write your comment:');
+ const comment = await new Promise(resolve => {
+  const input = document.createElement('input');
+  input.placeholder = 'Write a comment...';
+  input.style.cssText = 'width:75%;padding:12px;border-radius:8px;color:black;background:white;';
+
+  const postBtn = document.createElement('button');
+  postBtn.textContent = 'Post';
+  postBtn.style.cssText = 'padding:12px;margin-left:8px;';
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;align-items:center;margin-top:12px;';
+  bar.append(input, postBtn);
+ commentsBox.appendChild(bar);
+  input.focus();
+
+  postBtn.onclick = () => {
+    const text = input.value.trim();
+    if (!text) return;
+    bar.remove();
+    resolve(text);
+  };
+});
   if (!comment || !comment.trim()) return;
   try {
     const { data: { user }, error: authError } = await sb.auth.getUser();
