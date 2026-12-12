@@ -1,5 +1,4 @@
-
-    <meta name="twitter:description" content="Discover, watch and share video <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr" class="dark">
 <head>
     <link rel="manifest" href="/manifest.webmanifest">
@@ -18,7 +17,8 @@
     <meta property="og:image:height" content="864">
     <meta property="og:image:alt" content="Qué tal Social Video Network neon blue and pink logo">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Qué tal — Social Video Network">s on Qué tal.">
+    <meta name="twitter:title" content="Qué tal – Social Video Network">
+<meta name="twitter:description" content="Discover, watch and share videos on Qué tal.">
     <meta name="twitter:image" content="https://quetal.company/quetal-share-preview.jpg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2308,13 +2308,13 @@ commentBtn.onclick = async () => {
   const postBtn = document.createElement('button');
   postBtn.textContent = 'Post';
   postBtn.style.cssText = 'padding:12px;margin-left:8px;';
-
+postBtn.type = 'button';
   const bar = document.createElement('div');
   bar.style.cssText = 'display:flex;align-items:center;margin-top:12px;';
   bar.append(input, postBtn);
- commentsBox.appendChild(bar);
+ commentsBox.after(bar);
   input.focus();
-
+bar.className = 'qt-comment-input';
   postBtn.onclick = () => {
     const text = input.value.trim();
     if (!text) return;
@@ -2372,6 +2372,7 @@ function renderComments() {
     actions.style.cssText = 'margin-top:8px;display:flex;gap:20px;';
 
     const reply = document.createElement('button');
+      reply.type = 'button';
     reply.textContent = 'Reply';
    reply.onclick = async () => {
  const text = await new Promise(resolve => {
@@ -2382,7 +2383,7 @@ function renderComments() {
   const postBtn = document.createElement('button');
   postBtn.textContent = 'Post Reply';
   postBtn.style.cssText = 'padding:12px;cursor:pointer;';
-
+postBtn.type = 'button';
   const bar = document.createElement('div');
   bar.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:12px;';
   bar.append(input, postBtn);
