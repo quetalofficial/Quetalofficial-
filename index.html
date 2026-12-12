@@ -2259,6 +2259,30 @@ photo_url: photoUrl
       return;
     }
 
+    // Load reactions for the visible stories once, so every visitor sees the same totals.
+    const storyIds = data.map(post => post.id);
+    let storyReactions = [];
+    try {
+      const { data: reactionRows, error: reactionLoadError } = await sb
+        .from('story_reactions')
+        .select('post_id, user_id, reaction')
+        .in('post_id', storyIds);
+      if (reactionLoadError) throw reactionLoadError;
+      storyReactions = reactionRows || [];
+    } catch (reactionLoadError) {
+      console.warn('Could not load story reactions:', reactionLoadError);
+    }
+
+    let currentStoryUser = null;
+    try {
+      const { data: authData } = await sb.auth.getUser();
+      currentStoryUser = authData?.user || null;
+    } catch (authError) {
+      console.warn('Could not identify current user for story reactions:', authError);
+    }
+
+    const reactions = ['👍', '❤️', '😂', '😮', '😢', '😡'];
+
     for (const post of data) {
      let profile = null;
      if (post.user_id) {
@@ -2277,31 +2301,81 @@ photo_url: photoUrl
   img.style.cssText = 'width:100%;max-height:400px;object-fit:contain;border-radius:10px;margin-top:10px;';
   item.appendChild(img);
 }
-  const reactions = ['👍', '❤️', '😂', '😮', '😢', '😡'];
-const reactionBar = document.createElement('div');
+  const reactionBar = document.createElement('div');
 reactionBar.style.cssText = 'display:none;gap:12px;flex-wrap:wrap;margin-top:12px;';
+
+const reactionSummary = document.createElement('div');
+reactionSummary.style.cssText = 'margin-top:10px;color:#d8c9f5;font-size:14px;';
+
+function renderStoryReactionState() {
+  const rows = storyReactions.filter(row => row.post_id === post.id);
+  const counts = {};
+  rows.forEach(row => { counts[row.reaction] = (counts[row.reaction] || 0) + 1; });
+  const myReaction = currentStoryUser
+    ? rows.find(row => row.user_id === currentStoryUser.id)?.reaction
+    : null;
+  likeBtn.textContent = myReaction ? myReaction + ' Reacted' : '👍 Like';
+  reactionSummary.textContent = reactions
+    .filter(emoji => counts[emoji])
+    .map(emoji => emoji + ' ' + counts[emoji])
+    .join('  ·  ');
+  reactionSummary.style.display = reactionSummary.textContent ? 'block' : 'none';
+  reactionBar.querySelectorAll('button').forEach(button => {
+    button.style.background = button.dataset.emoji === myReaction ? '#7c3aed' : 'transparent';
+  });
+}
+
+async function saveStoryReaction(emoji) {
+  try {
+    const { data: authData, error: authError } = await sb.auth.getUser();
+    if (authError) throw authError;
+    const user = authData?.user;
+    if (!user) {
+      alert('Please log in to react to a story.');
+      return;
+    }
+
+    const existing = storyReactions.find(row => row.post_id === post.id && row.user_id === user.id);
+    if (existing?.reaction === emoji) {
+      const { error } = await sb.from('story_reactions')
+        .delete().eq('post_id', post.id).eq('user_id', user.id);
+      if (error) throw error;
+      storyReactions = storyReactions.filter(row => !(row.post_id === post.id && row.user_id === user.id));
+      currentStoryUser = user;
+    } else {
+      const { data: savedRows, error } = await sb.from('story_reactions')
+        .upsert({ post_id: post.id, user_id: user.id, reaction: emoji }, { onConflict: 'post_id,user_id' })
+        .select('post_id, user_id, reaction');
+      if (error) throw error;
+      storyReactions = storyReactions.filter(row => !(row.post_id === post.id && row.user_id === user.id));
+      storyReactions.push(savedRows?.[0] || { post_id: post.id, user_id: user.id, reaction: emoji });
+      currentStoryUser = user;
+    }
+    renderStoryReactionState();
+    reactionBar.style.display = 'none';
+  } catch (reactionError) {
+    console.error('Could not save story reaction:', reactionError);
+    alert('Your reaction could not be saved: ' + reactionError.message);
+  }
+}
 
 reactions.forEach(emoji => {
   const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.dataset.emoji = emoji;
   btn.textContent = emoji;
-  btn.style.cssText = 'font-size:24px;padding:6px;cursor:pointer;';
-  btn.onclick = () => {
-    reactionBar.querySelectorAll('button').forEach(b => {
-      b.style.background = 'transparent';
-    });
-    btn.style.background = '#7c3aed';
-   likeBtn.textContent = emoji + ' Like';
-   reactionBar.style.display = 'none';
-  };
+  btn.style.cssText = 'font-size:24px;padding:6px;cursor:pointer;color:white;';
+  btn.onclick = () => saveStoryReaction(emoji);
   reactionBar.appendChild(btn);
 });
      const likeBtn = document.createElement('button');
+likeBtn.type = 'button';
 likeBtn.textContent = '👍 Like';
 likeBtn.style.cssText = 'margin-top:12px;padding:8px;color:white;cursor:pointer;';
 likeBtn.onclick = () => {
-  reactionBar.style.display =
-    reactionBar.style.display === 'none' ? 'flex' : 'none';
+  reactionBar.style.display = reactionBar.style.display === 'none' ? 'flex' : 'none';
 };
+renderStoryReactionState();
 const actionRow = document.createElement('div');
 actionRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:12px;width:100%;';
 actionRow.appendChild(likeBtn);
@@ -2561,6 +2635,7 @@ actionRow.appendChild(shareBtn);
      
 item.appendChild(actionRow);
 item.appendChild(commentsBox);
+item.appendChild(reactionSummary);
 item.appendChild(reactionBar);
      list.appendChild(item);
   }
