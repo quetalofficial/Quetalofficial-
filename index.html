@@ -2225,7 +2225,11 @@ photo_url: photoUrl
     if (error) throw error;
 
     textInput.value = '';
+    if (photoInput) photoInput.value = '';
+    const preview = document.getElementById('qt-photo-preview');
+    if (preview) { preview.removeAttribute('src'); preview.style.display = 'none'; }
     alert('Your story was published successfully!');
+    await qtLoadStories();
   } catch (error) {
     console.error('Story publishing failed:', error);
     alert('Could not publish your story: ' + error.message);
@@ -2236,10 +2240,13 @@ photo_url: photoUrl
   const list = document.getElementById('qt-story-list');
   if (!list) return;
 
+  list.textContent = 'Loading stories...';
+
   try {
+    if (!sb) throw new Error('The Supabase connection is not configured.');
     const { data, error } = await sb
       .from('qt_posts')
-     .select('id, user_id, content, created_at')
+     .select('id, user_id, content, photo_url, created_at')
       .order('created_at', { ascending: false })
       .limit(30);
 
@@ -2253,7 +2260,11 @@ photo_url: photoUrl
     }
 
     for (const post of data) {
-     const profile = post.user_id ? await qtReadProfile(post.user_id) : null;
+     let profile = null;
+     if (post.user_id) {
+       try { profile = await qtReadProfile(post.user_id); }
+       catch (profileError) { console.warn('Could not load story author profile:', profileError); }
+     }
       const item = document.createElement('div');
       item.style.cssText =
         'padding:12px;margin-top:12px;background:#221a33;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;';
@@ -2559,7 +2570,11 @@ item.appendChild(reactionBar);
   }
 }
 
-document.addEventListener('DOMContentLoaded', qtLoadStories);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', qtLoadStories, { once: true });
+} else {
+  qtLoadStories();
+}
     </script>
 </body>
 </html>
