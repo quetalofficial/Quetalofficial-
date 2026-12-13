@@ -343,7 +343,7 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
 .qt-chat-screen{display:flex;flex-direction:column;flex:1;min-height:0;padding:8px;gap:5px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
 .qt-chat-screen .qt-chat-header{flex-shrink:0;padding:5px;gap:8px}.qt-chat-header>div:nth-last-child(2){flex:1}.qt-chat-header .qt-social-avatar{width:40px;height:40px}
 .qt-chat-screen .qt-chat-messages{flex:1;min-height:0;max-height:none;border-radius:0}.qt-chat-screen .qt-chat-status{display:none}
-.qt-composer,.qt-pill{display:flex;align-items:flex-end;gap:3px}.qt-pill{flex:1;min-width:0;background:#302438;border-radius:26px;padding:3px 5px;align-items:center}.qt-pill textarea{flex:1;min-width:0;width:0!important;background:transparent!important;border:0!important;resize:none;padding:8px 2px!important;font-size:16px!important;max-height:120px;outline:none}.qt-icon{width:36px;height:42px;flex-shrink:0;color:inherit;font-size:19px;background:transparent;border:0}.qt-icon[hidden]{display:none}.qt-send{background:#22d3ee;color:#050508;border-radius:50%;width:46px;height:46px;touch-action:none}.qt-tray{max-height:35dvh;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#21132f;border-radius:14px}.qt-tray.hidden{display:none}.qt-tray .qt-media-preview{max-height:22dvh}.qt-theme-light .qt-pill,.qt-theme-light .qt-tray{background:#e5ddef}.qt-chat-screen .qt-voice-indicator:empty{display:none}
+.qt-composer,.qt-pill{display:flex;align-items:flex-end;gap:3px}.qt-pill{flex:1;min-width:0;background:#302438;border-radius:26px;padding:3px 5px;align-items:center}.qt-pill textarea{flex:1;min-width:0;width:0!important;background:transparent!important;border:0!important;resize:none;padding:8px 2px!important;font-size:16px!important;max-height:120px;outline:none}.qt-icon{width:36px;height:42px;flex-shrink:0;color:inherit;font-size:19px;background:transparent;border:0}.qt-icon[hidden]{display:none}.qt-send{background:linear-gradient(135deg,#22d3ee 0%,#6255e7 52%,#a100ff 100%);color:#fff;border:1px solid #c78bff;border-radius:50%;width:46px;height:46px;touch-action:none;box-shadow:0 0 0 3px rgba(125,45,190,.20),0 0 16px rgba(126,65,220,.28)}.qt-tray{max-height:35dvh;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#21132f;border-radius:14px}.qt-tray.hidden{display:none}.qt-tray .qt-media-preview{max-height:22dvh}.qt-theme-light .qt-pill,.qt-theme-light .qt-tray{background:#e5ddef}.qt-chat-screen .qt-voice-indicator:empty{display:none}
 
 .qt-chat-header{position:relative}.qt-chat-header .qt-chat-popup{position:absolute;right:4px;top:100%;z-index:40;width:min(260px,85vw);background:#241632;border:1px solid #75508e;border-radius:12px;box-shadow:0 8px 24px #0009;overflow:hidden;display:grid}.qt-chat-popup.hidden{display:none!important}.qt-chat-popup button{border:0;border-radius:0;text-align:left;background:transparent;padding:13px 16px;font-size:15px}.qt-chat-header .qt-avatar-button{flex:0 0 auto;background:none;border:0;padding:0}.qt-chat-header [role=button]{flex:1;min-width:0;cursor:pointer}.qt-photo-dialog{background:#160d23;color:white;border:0;border-radius:14px;padding:16px;max-width:94vw;margin:auto}.qt-photo-dialog::backdrop{background:#000d}.qt-photo-dialog img{display:block;max-width:85vw;max-height:75dvh;object-fit:contain;margin-top:12px}.qt-theme-light .qt-chat-popup{background:#fff}.qt-theme-light .qt-chat-popup button{color:#171123}
 /* Qué Tal immersive private media viewer */
@@ -358,7 +358,331 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
 .qt-private-media img,.qt-photo-dialog img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .qt-notification-btn{font-size:12px;border:1px solid #22d3ee77;border-radius:12px;padding:9px 12px;background:#21132f;color:#fff}
 .qt-own-avatar-wrap{position:relative;display:inline-flex;flex-shrink:0;cursor:pointer}.qt-profile-camera-badge{position:absolute;right:-7px;bottom:-5px;width:29px;height:29px;border-radius:50%;border:2px solid #151521;background:#22d3ee;color:#101020;font-size:15px;display:grid;place-items:center}
+
+/* QUÉ TAL RESPONSIVE WHITE + PURPLE MEMBER INTERFACE */
+:root{--qt-purple:#a855f7;--qt-purple-dark:#6d28d9;--qt-pink:#ff2bd6;--qt-black:#09070f;--qt-line:#d946ef;--qt-ink:#17101f;--qt-muted:#75677d;--qt-white:#fff}
+body.qt-member-active{background:#fff!important;color:var(--qt-ink)!important;min-height:100vh}
+body.qt-member-active>header{position:sticky;top:0;background:#ffffffed!important;border-bottom:1px solid var(--qt-line)!important;color:var(--qt-ink);box-shadow:0 2px 14px #45217a0b}
+body.qt-member-active>header h1{color:var(--qt-purple)!important;text-shadow:none!important}
+body.qt-member-active>header p{color:var(--qt-muted)!important}
+body.qt-member-active>header .bg-gradient-to-tr{background:linear-gradient(135deg,#ede3ff,#d8c2ff)!important;box-shadow:none!important}
+body.qt-member-active>header .bg-gradient-to-tr i{color:var(--qt-purple-dark)!important}
+body.qt-member-active>header select{background:#fff!important;color:var(--qt-ink)!important;border-color:var(--qt-line)!important}
+/* Responsive brand placement: left on desktop, centered on mobile */
+@media(min-width:900px){
+  body.qt-member-active>header{justify-content:space-between!important;padding-left:28px!important;padding-right:28px!important}
+  body.qt-member-active>header .qt-header-brand{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:0 auto 0 0!important}
+  body.qt-member-active>header .qt-header-actions{margin-left:auto!important}
+}
+@media(max-width:899px){
+  body.qt-member-active>header .qt-header-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important}
+}
+/* Centered brand and quick-create action in the member header */
+body.qt-member-active>header{position:sticky!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;min-height:78px;padding-top:12px!important;padding-bottom:12px!important}
+body.qt-member-active>header .qt-header-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important;white-space:nowrap}
+body.qt-member-active>header .qt-header-actions{margin-left:auto!important;position:relative;z-index:2}
+.qt-header-create{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border:0;border-radius:12px;background:var(--qt-purple);color:#fff;font-weight:700;box-shadow:0 5px 15px #7c3aed30}
+.qt-header-create i{color:#fff!important}
+.qt-brand-refresh{border:0;cursor:pointer;padding:0;flex:0 0 auto}
+.qt-brand-refresh:focus-visible{outline:3px solid var(--qt-purple);outline-offset:3px}
+.qt-header-create:hover{background:var(--qt-purple-dark)}
+.qt-member-sidebar{display:none;position:fixed;z-index:35;left:0;top:82px;bottom:0;width:220px;padding:24px 14px;background:#fff;border-right:1px solid var(--qt-line)}
+.qt-member-nav{display:flex;flex-direction:column;gap:9px}
+.qt-member-nav button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 15px;border:1px solid transparent;border-radius:14px;background:#fff;color:#5f536f;font-weight:650;text-align:left;transition:.18s}
+.qt-member-nav button i{width:21px;text-align:center;color:var(--qt-purple);font-size:18px}
+.qt-member-nav button:hover,.qt-member-nav button.active{background:#f5efff;border-color:#e4d5ff;color:var(--qt-purple-dark)}
+.qt-member-create{margin-top:20px!important;background:var(--qt-purple)!important;color:#fff!important;justify-content:center!important;box-shadow:0 7px 18px #7c3aed30}
+.qt-member-create i{color:#fff!important}
+.qt-mobile-nav{display:none}
+body.qt-member-active>main{align-items:flex-start!important;justify-content:center!important;padding:18px 22px 40px!important;margin-left:0;min-height:calc(100vh - 75px)}
+body.qt-member-active #view-home{max-width:760px!important;width:100%;margin:0 auto;padding:14px 10px 36px!important;color:var(--qt-ink)}
+body.qt-member-active #view-home>div{background:#fff!important;border:1px solid var(--qt-line)!important;box-shadow:0 5px 24px #39205d0b!important;border-radius:20px!important;color:var(--qt-ink)!important}
+body.qt-member-active #view-home h2,body.qt-member-active #view-home h3{color:var(--qt-ink)!important}
+body.qt-member-active #view-home p{color:var(--qt-muted)!important}
+body.qt-member-active #view-home textarea{background:#fff!important;color:var(--qt-ink)!important;border:1px solid #d9cbea!important}
+body.qt-member-active #view-home label{color:var(--qt-purple)!important}
+body.qt-member-active #view-home button{opacity:1!important}
+body.qt-member-active #view-home #qt-story-list{color:var(--qt-muted)!important}
+/* Restyle Story Space cards without changing its rendering or Supabase logic */
+body.qt-member-active #view-home>div:has(>#qt-story-list){background:#fff!important;border:1px solid var(--qt-line)!important;box-shadow:0 5px 24px #39205d0b!important}
+body.qt-member-active #view-home #qt-story-list>div{background:#faf8ff!important;border:1px solid #eadff8!important;border-radius:16px!important;color:var(--qt-ink)!important;padding:15px!important;margin-top:14px!important;box-shadow:0 3px 12px #39205d08}
+body.qt-member-active #view-home #qt-story-list>div img{border-radius:12px!important}
+body.qt-member-active #view-home #qt-story-list>div button{border:1px solid #e3d5f5!important;border-radius:10px!important;color:var(--qt-purple-dark)!important;background:#fff!important;padding:7px 10px!important}
+body.qt-member-active #view-home #qt-story-list>div button:hover{background:#f3ebff!important}
+body.qt-member-active #view-feed{color:var(--qt-ink)!important}
+body.qt-member-active #view-feed .qt-feed-intro,body.qt-member-active #view-feed #upload-panel{background:#fff!important;color:var(--qt-ink)!important;border-color:var(--qt-line)!important}
+body.qt-member-active #view-feed .qt-feed-intro p,body.qt-member-active #view-feed #feed-welcome,body.qt-member-active #view-feed #feed-interests{color:var(--qt-muted)!important}
+body.qt-member-active #view-feed h2,body.qt-member-active #view-feed h3{color:var(--qt-ink)!important;text-shadow:none!important}
+body.qt-member-active #view-feed input,body.qt-member-active #view-feed textarea,body.qt-member-active #view-feed select{background:#fff!important;color:var(--qt-ink)!important;border-color:#d9cbea!important}
+body.qt-member-active #view-feed .qt-social-nav{display:none}
+/* Keep every member sub-page consistent with the white-and-purple interface.
+   The legacy social theme picker remains available outside the redesigned member shell. */
+body.qt-member-active #qt-social-panel,
+body.qt-member-active #qt-social-panel.qt-theme-neon,
+body.qt-member-active #qt-social-panel.qt-theme-dark,
+body.qt-member-active #qt-social-panel.qt-theme-light{background:#fff!important;background-image:none!important;color:var(--qt-ink)!important}
+body.qt-member-active #qt-social-panel #qt-social-title{color:var(--qt-ink)!important;text-shadow:none!important}
+body.qt-member-active #qt-social-panel .qt-social-inner{color:var(--qt-ink)!important}
+body.qt-member-active #qt-social-panel .qt-social-card,
+body.qt-member-active #qt-social-panel .qt-chat-item,
+body.qt-member-active #qt-social-panel .qt-chat-messages,
+body.qt-member-active #qt-social-panel .qt-status-item{background:#faf8ff!important;color:var(--qt-ink)!important;border-color:var(--qt-line)!important}
+body.qt-member-active #qt-social-panel .qt-social-mini,
+body.qt-member-active #qt-social-panel .qt-chat-preview,
+body.qt-member-active #qt-social-panel .qt-chat-status,
+body.qt-member-active #qt-social-panel .qt-voice-indicator{color:var(--qt-muted)!important}
+body.qt-member-active #qt-social-panel input,
+body.qt-member-active #qt-social-panel textarea,
+body.qt-member-active #qt-social-panel select{background:#fff!important;color:var(--qt-ink)!important;border-color:#d9cbea!important}
+body.qt-member-active #qt-social-panel .qt-social-secondary,
+body.qt-member-active #qt-social-panel .qt-media-controls button{background:#f3ebff!important;color:var(--qt-purple-dark)!important;border-color:#e3d5f5!important}
+body.qt-member-active #qt-social-panel .qt-pill{background:#f3ebff!important}
+body.qt-member-active #qt-social-panel .qt-tray{background:#faf8ff!important}
+body.qt-member-active #qt-social-panel .qt-mine .qt-message-bubble{background:#7c3aed!important;color:#fff!important}
+body.qt-member-active #qt-social-panel .qt-theirs .qt-message-bubble{background:#eee7f7!important;color:var(--qt-ink)!important}
+body.qt-member-active #qt-social-panel .qt-chat-popup{background:#fff!important;border-color:var(--qt-line)!important}
+body.qt-member-active #qt-social-panel .qt-chat-popup button{color:var(--qt-ink)!important}
+body.qt-member-active #qt-social-panel .qt-notification-btn{background:#f3ebff!important;color:var(--qt-purple-dark)!important}
+
+@media(min-width:900px){body.qt-member-active .qt-member-sidebar{display:block}body.qt-member-active>main{margin-left:220px!important}body.qt-member-active>header{padding-left:250px!important}}
+@media(max-width:899px){body.qt-member-active>header{padding-left:12px!important;padding-right:12px!important;min-height:68px}body.qt-member-active>header .qt-header-brand{left:50%}body.qt-member-active>header .qt-header-brand .w-10{width:34px;height:34px}body.qt-member-active>header .qt-header-brand p{display:none}body.qt-member-active .qt-header-create{padding:9px 11px}body.qt-member-active .qt-header-create span{display:none}body.qt-member-active>header select{max-width:94px;padding-left:7px!important;padding-right:22px!important;font-size:10px!important}body.qt-member-active .qt-mobile-nav{display:flex;position:fixed;z-index:55;left:0;right:0;bottom:0;padding:8px 8px max(8px,env(safe-area-inset-bottom));justify-content:space-around;gap:3px;background:#ffffffed;border-top:1px solid var(--qt-line);backdrop-filter:blur(14px)}body.qt-member-active .qt-mobile-nav button{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:4px;padding:7px 2px;border:0;background:transparent;color:#766d83;font-size:10px;font-weight:650}body.qt-member-active .qt-mobile-nav button i{font-size:19px;color:var(--qt-purple)}body.qt-member-active .qt-mobile-nav button.active{color:var(--qt-purple-dark)}body.qt-member-active>main{padding:12px 12px 95px!important}}
+
+/* Desktop brand: Qué tal name at the far left, brand mark directly below it. */
+@media(min-width:900px){
+  body.qt-member-active>header{padding-left:28px!important;padding-right:28px!important;justify-content:space-between!important}
+  body.qt-member-active>header .qt-header-brand{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:0 auto 0 0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important}
+  body.qt-member-active>header .qt-header-brand>div:last-child{order:1!important}
+  body.qt-member-active>header .qt-header-brand>.w-10{order:2!important;width:30px!important;height:30px!important}
+  body.qt-member-active>header .qt-header-brand h1{font-size:19px!important;line-height:1.15!important}
+  body.qt-member-active>header .qt-header-brand p{font-size:9px!important}
+  body.qt-member-active>header .qt-header-actions{margin-left:auto!important}
+}
+/* Mobile keeps the compact brand mark and name centred on one line. */
+@media(max-width:899px){
+  body.qt-member-active>header .qt-header-brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
+  body.qt-member-active>header .qt-header-brand>.w-10{order:1!important}
+  body.qt-member-active>header .qt-header-brand>div:last-child{order:2!important}
+}
+.qt-friends-stories{background:#fff;border:1px solid var(--qt-line);border-radius:20px;padding:16px;margin:0 0 2px;box-shadow:0 5px 24px #39205d0b}
+.qt-friends-stories-heading{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.qt-friends-stories-heading h3{font-size:19px;font-weight:750;color:var(--qt-ink)}
+.qt-friends-stories-heading span{font-size:12px;color:var(--qt-muted)}
+.qt-friends-stories-list{display:flex;align-items:flex-start;gap:17px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin}
+.qt-story-circle{display:flex;flex:0 0 76px;flex-direction:column;align-items:center;gap:7px;border:0;background:transparent;color:var(--qt-ink);font-size:12px;font-weight:650;text-align:center;cursor:pointer;padding:0}
+.qt-story-circle-avatar{width:68px;height:68px;border-radius:50%;padding:3px;display:grid;place-items:center;background:linear-gradient(135deg,#06b6d4,#7c3aed,#ec4899);box-shadow:0 2px 8px #7c3aed22}
+.qt-story-circle-avatar img,.qt-story-circle-avatar .qt-story-initial{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#f1eaff;display:grid;place-items:center;color:var(--qt-purple-dark);font-size:22px;font-weight:800}
+.qt-story-circle-own .qt-story-circle-avatar{background:#e9ddff}
+.qt-story-circle-own .qt-story-circle-avatar i{width:100%;height:100%;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:#f4edff;color:var(--qt-purple);font-size:23px}
+.qt-story-circle>span:last-child{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qt-stories-loading{font-size:12px;color:var(--qt-muted);padding:24px 8px}
+@media(max-width:899px){.qt-friends-stories{padding:13px;border-radius:16px}.qt-friends-stories-list{gap:13px}.qt-story-circle{flex-basis:68px}.qt-story-circle-avatar{width:62px;height:62px}}
+
+
+/* Qué tal signature palette: midnight black, rich purple and neon pink */
+body.qt-member-active{background:var(--qt-black)!important;color:#f8f3ff!important}
+body.qt-member-active>header,body.qt-member-active .qt-member-sidebar,body.qt-member-active .qt-mobile-nav{background:#0d0913!important;border-color:#52206b!important;color:#fff!important}
+body.qt-member-active>header h1,body.qt-member-active .qt-member-nav button i,body.qt-member-active .qt-mobile-nav button i{color:var(--qt-pink)!important}
+body.qt-member-active>header .bg-gradient-to-tr{background:linear-gradient(135deg,#6d28d9,#ff2bd6)!important;box-shadow:0 0 14px #ff2bd655!important}
+body.qt-member-active>header .bg-gradient-to-tr i{color:#fff!important}
+body.qt-member-active>header select{background:#130d1b!important;color:#fff!important;border-color:var(--qt-pink)!important}
+body.qt-member-active .qt-header-create,body.qt-member-active .qt-member-create{background:linear-gradient(135deg,#7e22ce,#ff2bd6)!important;box-shadow:0 0 16px #ff2bd644!important}
+body.qt-member-active .qt-member-nav button{background:#0d0913!important;color:#eee!important;border-color:transparent!important}
+body.qt-member-active .qt-member-nav button:hover,body.qt-member-active .qt-member-nav button.active{background:#24102c!important;border-color:var(--qt-pink)!important;color:#fff!important}
+body.qt-member-active .qt-mobile-nav button{color:#d9cce3!important}
+body.qt-member-active .qt-mobile-nav button.active{color:var(--qt-pink)!important}
+body.qt-member-active #view-home>div,body.qt-member-active .qt-friends-stories{background:#100b17!important;border:1px solid #682080!important;color:#f8f3ff!important;box-shadow:0 0 18px #d946ef12!important}
+body.qt-member-active #view-home h2,body.qt-member-active #view-home h3,body.qt-member-active .qt-friends-stories-heading h3{color:#fff!important}
+body.qt-member-active #view-home p,body.qt-member-active .qt-friends-stories-heading span{color:#d6c6df!important}
+body.qt-member-active #view-home textarea,body.qt-member-active #view-home input:not([type=file]){background:#09070f!important;color:#fff!important;border:1px solid #a855f7!important}
+body.qt-member-active #view-home label{border-color:var(--qt-pink)!important;color:#ffb5f1!important}
+body.qt-member-active #view-home button{border-color:#a855f7}
+body.qt-member-active #view-home button[onclick*="qtShareMyStory"]{background:linear-gradient(90deg,#7e22ce,#ff2bd6)!important;color:#fff!important;opacity:1!important}
+body.qt-member-active .qt-story-circle{color:#fff!important}
+body.qt-member-active .qt-story-circle-avatar{background:linear-gradient(135deg,#7e22ce,#a855f7,#ff2bd6)!important;box-shadow:0 0 12px #ff2bd655!important}
+body.qt-member-active .qt-story-circle-avatar img,body.qt-member-active .qt-story-circle-avatar .qt-story-initial{background:#170d20!important;border-color:#0d0913!important;color:#ff9bea!important}
+body.qt-member-active .qt-story-circle-own .qt-story-circle-avatar{background:linear-gradient(135deg,#7e22ce,#ff2bd6)!important}
+body.qt-member-active .qt-story-circle-own .qt-story-circle-avatar i{background:#160d20!important;color:#ff5de0!important;border-color:#0d0913!important}
+body.qt-member-active #qt-story-list>div{background:#160d20!important;border-color:#682080!important;color:#f8f3ff!important}
+body.qt-member-active #qt-story-list button{background:#100b17!important;border-color:#a855f7!important;color:#ff9bea!important}
+.qt-home-add-photo{display:flex!important;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin-top:9px;padding:12px!important;border:1.5px solid #a855f7!important;border-radius:13px!important;background:#100b17!important;color:#ff9bea!important;text-align:center!important;font-weight:650;cursor:pointer}
+.qt-home-add-photo:hover{background:#24102c!important;border-color:#ff2bd6!important}
+.qt-story-chooser[hidden]{display:none!important}
+.qt-story-chooser{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px}
+.qt-story-chooser-backdrop{position:absolute;inset:0;background:#050309d9;backdrop-filter:blur(5px)}
+.qt-story-chooser-panel{position:relative;z-index:1;width:min(460px,100%);padding:24px 18px 22px;border:1px solid #a855f7;border-radius:22px;background:#100b17;color:#fff;box-shadow:0 0 28px #ff2bd633;text-align:center}
+.qt-story-chooser-panel h3{font-size:21px;font-weight:800;margin:0 30px 22px;color:#fff}
+.qt-story-chooser-close{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#ff8ce9;font-size:29px;line-height:1;cursor:pointer}
+.qt-story-chooser-options{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.qt-story-choice{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:140px;border:0;background:transparent;color:#fff;cursor:pointer}
+.qt-story-choice-circle{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:5px;border:2px solid #ff2bd6;background:radial-gradient(circle at 30% 25%,#512078,#130b1b 72%);color:#ff8ce9;box-shadow:0 0 20px #ff2bd644;transition:transform .18s,box-shadow .18s}
+.qt-story-choice-circle i{font-size:25px}
+.qt-story-choice:hover .qt-story-choice-circle{transform:scale(1.06);box-shadow:0 0 28px #ff2bd677}
+.qt-story-choice strong{font-size:13px;max-width:130px}
+@media(max-width:520px){.qt-story-chooser-panel{padding:22px 12px}.qt-story-chooser-options{gap:12px}.qt-story-choice{min-width:125px}.qt-story-choice-circle{width:100px;height:100px}}
+
 </style>
+<style>
+
+/* Qué tal messaging workspace: familiar two-pane inbox, responsive on phones. */
+#qt-social-panel.qt-messages-home{padding:0!important;overflow:hidden!important;background:#fff!important;color:#241b2d!important}
+#qt-social-panel.qt-messages-home .qt-social-inner{max-width:none!important;width:100%;height:100%;min-height:100%;margin:0;display:block;padding:0!important}
+#qt-social-panel.qt-messages-home .qt-social-inner>div:first-child{display:none!important}
+#qt-social-panel.qt-messages-home #qt-social-message{position:absolute;top:8px;left:390px;z-index:3}
+#qt-social-panel.qt-messages-home #qt-social-body{height:100%;min-height:100vh}
+.qt-messages-layout{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);height:100vh;min-height:560px;background:#fff;color:#241b2d}
+.qt-messages-sidebar{display:flex;flex-direction:column;min-width:0;border-right:1px solid #e5e1e9;padding:24px 18px 16px;overflow:hidden;background:#fff}
+.qt-messages-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.qt-messages-account{font-size:22px;font-weight:750;color:#241b2d}
+.qt-new-chat-btn{width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(135deg,#10b8d4,#8127d5 70%,#e52bc2);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.qt-messages-search{width:100%;border:0!important;border-radius:12px!important;background:#f1eff4!important;color:#241b2d!important;padding:12px 15px!important;margin-bottom:14px;font-size:14px}
+.qt-messages-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qt-messages-tools button{font-size:12px!important;padding:8px 10px!important}
+.qt-messages-list{overflow:auto;min-height:0;flex:1}
+.qt-messages-section-title{font-size:14px;font-weight:750;color:#6c6275;margin:12px 4px 8px}
+.qt-messages-person{width:100%;border:0!important;border-radius:12px!important;background:transparent!important;color:#241b2d!important;padding:10px 8px!important;min-height:70px;text-align:left}
+.qt-messages-person:hover{background:#f3f0f7!important}
+.qt-messages-person .qt-social-avatar{width:48px;height:48px;flex:0 0 48px}
+.qt-messages-person .qt-chat-name{color:#241b2d!important;font-size:14px}
+.qt-messages-person .qt-chat-preview{color:#817889!important;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.qt-messages-person.qt-unread{background:#f4effa!important}
+.qt-messages-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:30px;color:#241b2d}
+.qt-messages-empty-state h2{font-size:21px;font-weight:700;margin:0}
+.qt-messages-empty-state p{color:#817889;margin:0}
+.qt-messages-empty-icon{width:84px;height:84px;border:2px solid #241b2d;border-radius:50%;display:grid;place-items:center;font-size:38px;transform:rotate(-25deg);margin-bottom:4px}
+.qt-messages-empty{padding:8px 4px}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-messages-home{background:#17121f!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode .qt-messages-layout,body.qt-member-active.qt-dark-mode .qt-messages-sidebar{background:#17121f!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode .qt-messages-sidebar{border-right-color:#493654}
+body.qt-member-active.qt-dark-mode .qt-messages-account,body.qt-member-active.qt-dark-mode .qt-messages-person .qt-chat-name,body.qt-member-active.qt-dark-mode .qt-messages-empty-state h2{color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode .qt-messages-search{background:#2a2232!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode .qt-messages-person:hover,body.qt-member-active.qt-dark-mode .qt-messages-person.qt-unread{background:#2a2232!important}
+body.qt-member-active.qt-dark-mode .qt-messages-empty-state{color:#f7f1fb}
+body.qt-member-active.qt-dark-mode .qt-messages-empty-state p,body.qt-member-active.qt-dark-mode .qt-messages-section-title{color:#c1b3cb!important}
+@media(max-width:700px){
+ #qt-social-panel.qt-messages-home .qt-social-inner{height:100dvh}
+ .qt-messages-layout{display:block;height:100dvh;min-height:0}
+ .qt-messages-sidebar{height:100%;border-right:0;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+ .qt-messages-empty-state{display:none}
+ .qt-messages-account{font-size:20px}
+ .qt-messages-tools button{font-size:11px!important}
+}
+
+</style>
+
+<style id="qt-unified-theme-v7">
+/* One appearance setting controls every Qué tal member screen and messaging surface. */
+body.qt-member-active:not(.qt-dark-mode){background:#fff!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-messages-home,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-theme-neon,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-theme-dark,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-theme-light{background:#fff!important;background-image:none!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-social-inner,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-chat-screen,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-chat-header,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-messages-layout,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-messages-sidebar{background:#fff!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-chat-messages{background:#f5f2f8!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-chat-item,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-messages-person,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-social-card,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-status-item{background:#fff!important;color:#241b2d!important;border-color:#e2d9eb!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-theirs .qt-message-bubble{background:#eae4f0!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-mine .qt-message-bubble{background:#7950bd!important;color:#fff!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-pill,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-tray{background:#f0ebf5!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel input,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel textarea,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel select,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-messages-search{background:#fff!important;color:#241b2d!important;border-color:#d4c7e0!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-messages-account,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-chat-name,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-messages-empty-state{color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-chat-preview,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-chat-status,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-social-mini,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel .qt-messages-section-title{color:#756b80!important}
+body.qt-member-active:not(.qt-dark-mode) .qt-new-message-dialog{background:#fff!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) .qt-new-message-person{background:transparent!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) .qt-new-message-person:hover{background:#f1edf6!important}
+
+body.qt-member-active.qt-dark-mode #qt-social-panel,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-messages-home,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-neon,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-dark,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-light{background:#17121f!important;background-image:none!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-social-inner,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-screen,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-header,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-layout,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-sidebar{background:#17121f!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-messages{background:#211a2a!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-item,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-person,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-social-card,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-status-item{background:#211a2a!important;color:#f7f1fb!important;border-color:#493654!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-person:hover,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-person.qt-unread,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-item.qt-unread{background:#30263a!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-theirs .qt-message-bubble{background:#3b3045!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-mine .qt-message-bubble{background:#7956bd!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-pill,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-tray{background:#302438!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel input,
+body.qt-member-active.qt-dark-mode #qt-social-panel textarea,
+body.qt-member-active.qt-dark-mode #qt-social-panel select,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-search{background:#2a2232!important;color:#fff!important;border-color:#795a91!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-account,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-name,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-empty-state{color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-preview,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-status,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-social-mini,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-messages-section-title{color:#c1b3cb!important}
+body.qt-member-active.qt-dark-mode .qt-new-message-dialog{background:#211a2a!important;color:#f7f1fb!important;border:1px solid #493654!important}
+body.qt-member-active.qt-dark-mode .qt-new-message-head,
+body.qt-member-active.qt-dark-mode .qt-new-message-footer{border-color:#493654!important}
+body.qt-member-active.qt-dark-mode .qt-new-message-person{background:transparent!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode .qt-new-message-person:hover{background:#382943!important}
+body.qt-member-active.qt-dark-mode .qt-new-message-dialog>.qt-messages-search{background:#2a2232!important;color:#fff!important;border-color:#795a91!important}
+</style>
+
+
+<style id="qt-theme-final-messaging-fix-v9">
+/* The global appearance preference is authoritative across the entire conversation view. */
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-social-inner,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation #qt-social-body,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-chat-screen,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-chat-header,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-chat-messages {
+  background:#211a2a!important;background-image:none!important;color:#f7f1fb!important;
+}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-chat-header {border-color:#493654!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-chat-messages,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-chat-messages *:not(img):not(video):not(audio) {color:inherit}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-theirs .qt-message-bubble {background:#3b3045!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-mine .qt-message-bubble {background:#7956bd!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-pill,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-tray {background:#302438!important;color:#f7f1fb!important;border-color:#493654!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-pill textarea {background:transparent!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-conversation .qt-pill textarea::placeholder {color:#c1b3cb!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-social-inner,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation #qt-social-body,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-chat-screen,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-chat-header {background:#fff!important;background-image:none!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-chat-messages {background:#f5f2f8!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-theirs .qt-message-bubble {background:#eae4f0!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-mine .qt-message-bubble {background:#7950bd!important;color:#fff!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-pill,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-tray {background:#f0ebf5!important;color:#241b2d!important;border-color:#d4c7e0!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-pill textarea {background:transparent!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-pill textarea::placeholder {color:#817889!important}
+</style>
+
 </head>
 <body class="bg-darkbg text-white min-h-screen flex flex-col justify-between">
 
@@ -426,10 +750,10 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
 
     <!-- Top Global Header -->
     <header class="w-full bg-cardbg/80 backdrop-blur-md border-b border-zinc-800 px-6 py-4 flex justify-between items-center z-30">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-neoncian to-neonpurple flex items-center justify-center neon-glow-cyan">
+        <div class="flex items-center space-x-3 qt-header-brand">
+            <button type="button" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-neoncian to-neonpurple flex items-center justify-center neon-glow-cyan qt-brand-refresh" onclick="window.location.reload()" aria-label="Refresh Qué tal" title="Refresh Qué tal">
                 <i class="fa-solid fa-bolt text-black text-xl font-black"></i>
-            </div>
+            </button>
             <div>
                 <h1 class="font-extrabold text-lg tracking-wider text-glow-cyan" data-i18n="brand">Qué tal</h1>
                 <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-semibold" data-i18n="tagline">Global Social Ecosystem</p>
@@ -437,7 +761,9 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
         </div>
 
         <!-- Global Language Selector Dropdown -->
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-3 qt-header-actions">
+            <button type="button" class="qt-header-create" onclick="qtCreatePost()" aria-label="Create a post"><i class="fa-solid fa-plus"></i><span>Create</span></button>
+            <div class="qt-mode-wrap"><button type="button" id="qt-mode-button" class="qt-mode-button" aria-haspopup="true" aria-expanded="false" title="Choose appearance"><i class="fa-solid fa-circle-half-stroke"></i><span>Mode</span></button><div id="qt-mode-menu" class="qt-mode-menu" hidden><button type="button" data-qt-mode="light"><i class="fa-regular fa-sun"></i> Light theme</button><button type="button" data-qt-mode="dark"><i class="fa-regular fa-moon"></i> Dark theme</button></div></div>
             <div class="relative">
                 <select id="global-lang-select" onchange="changeLanguage(this.value)" class="bg-zinc-900 border border-zinc-700 hover:border-neoncian text-xs font-bold text-white rounded-xl px-3.5 py-2 focus:outline-none transition cursor-pointer appearance-none pr-8">
                     <option value="tr">🇹🇷 Türkçe (N'aber)</option>
@@ -457,6 +783,28 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
             </div>
         </div>
     </header>
+
+    <!-- Qué tal member navigation: shown only after successful sign-in -->
+    <aside class="qt-member-sidebar" aria-label="Main navigation">
+      <nav class="qt-member-nav">
+        <button type="button" data-qt-nav="home" class="active" onclick="qtNavigate('home')"><i class="fa-solid fa-house"></i> Home</button>
+        <button type="button" data-qt-nav="reels" onclick="qtNavigate('reels')"><i class="fa-solid fa-clapperboard"></i> Reels</button>
+        <button type="button" data-qt-nav="search" onclick="qtNavigate('search')"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        <button type="button" data-qt-nav="notifications" onclick="qtNavigate('notifications')"><i class="fa-regular fa-bell"></i> Notifications</button>
+        <button type="button" data-qt-nav="messages" onclick="qtNavigate('messages')"><i class="fa-regular fa-paper-plane"></i> Messages</button>
+        <button type="button" data-qt-nav="profile" onclick="qtNavigate('profile')"><i class="fa-regular fa-user"></i> Profile</button>
+        <button type="button" class="qt-member-create" onclick="qtCreatePost()"><i class="fa-solid fa-plus"></i> Create</button>
+      </nav>
+    </aside>
+    <nav class="qt-mobile-nav" aria-label="Mobile navigation">
+      <button type="button" data-qt-nav="home" class="active" onclick="qtNavigate('home')"><i class="fa-solid fa-house"></i>Home</button>
+      <button type="button" data-qt-nav="reels" onclick="qtNavigate('reels')"><i class="fa-solid fa-clapperboard"></i>Reels</button>
+      <button type="button" data-qt-nav="search" onclick="qtNavigate('search')"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+      <button type="button" data-qt-nav="create" onclick="qtCreatePost()"><i class="fa-solid fa-plus"></i>Create</button>
+      <button type="button" data-qt-nav="notifications" onclick="qtNavigate('notifications')"><i class="fa-regular fa-bell"></i>Alerts</button>
+      <button type="button" data-qt-nav="messages" onclick="qtNavigate('messages')"><i class="fa-regular fa-paper-plane"></i>Chat</button>
+      <button type="button" data-qt-nav="profile" onclick="qtNavigate('profile')"><i class="fa-regular fa-user"></i>Profile</button>
+    </nav>
 
     <!-- Main Container: Registration / Onboarding / Platform -->
     <main class="flex-1 flex items-center justify-center p-4 relative">
@@ -591,12 +939,36 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
 <section id="view-home" class="hidden w-full max-w-xl mx-auto px-4 py-6 space-y-5" aria-label="Qué tal Home">
 
   <div style="background:#151024;border:1px solid #8033b8;border-radius:18px;padding:18px;box-shadow:0 0 18px #8b2cff55;">
-    <h2 style="font-size:24px;font-weight:bold;color:white;">Welcome to Qué tal 🌍</h2>
+    <h2 style="font-size:24px;font-weight:bold;color:white;">Welcome to Qué tal <i class="fa-solid fa-earth-americas qt-brand-globe" aria-label="World" title="World"></i></h2>
     <p style="color:#c4b5d5;margin-top:8px;">Connect, share and discover what's happening around the world.</p>
   </div>
-<button type="button" onclick="openReelsFromHome()" style="width:100%;padding:16px;border-radius:14px;background:linear-gradient(90deg,#06b6d4,#9333ea);color:white;font-size:18px;font-weight:bold;cursor:pointer;">
-  🎬 Watch Reels
-</button>
+<section id="qt-friends-stories" class="qt-friends-stories" aria-label="Stories from you and your friends">
+  <div class="qt-friends-stories-heading"><h3>Stories</h3><span>Friends’ updates</span></div>
+  <div id="qt-friends-stories-list" class="qt-friends-stories-list">
+    <button type="button" class="qt-story-circle qt-story-circle-own" onclick="qtOpenStoryChooser()">
+      <span class="qt-story-circle-avatar"><i class="fa-solid fa-plus"></i></span><span>Your story</span>
+    </button>
+    <span class="qt-stories-loading">Loading friends’ stories…</span>
+  </div>
+</section>
+<div id="qt-story-chooser" class="qt-story-chooser" hidden role="dialog" aria-modal="true" aria-labelledby="qt-story-chooser-title">
+  <div class="qt-story-chooser-backdrop" onclick="qtCloseStoryChooser()"></div>
+  <div class="qt-story-chooser-panel">
+    <button type="button" class="qt-story-chooser-close" aria-label="Close" onclick="qtCloseStoryChooser()">×</button>
+    <h3 id="qt-story-chooser-title">Create a story</h3>
+    <div class="qt-story-chooser-options">
+      <button type="button" class="qt-story-choice" onclick="qtChooseMediaStory()">
+        <span class="qt-story-choice-circle"><i class="fa-solid fa-image"></i><i class="fa-solid fa-video"></i></span>
+        <strong>Photo or video story</strong>
+      </button>
+      <button type="button" class="qt-story-choice" onclick="qtChooseTextStory()">
+        <span class="qt-story-choice-circle"><i class="fa-solid fa-pen"></i></span>
+        <strong>Write a story</strong>
+      </button>
+    </div>
+  </div>
+</div>
+<input id="qt-story-media-picker" type="file" accept="image/*,video/*" hidden>
   <div style="background:#151024;border:1px solid #8033b8;border-radius:18px;padding:16px;">
     <h3 style="color:white;font-weight:bold;margin-bottom:12px;">What's your story today?</h3>
     <textarea id="qt-home-post-text" placeholder="Share something with the world..." style="width:100%;min-height:95px;background:#090712;color:white;border:1px solid #8033b8;border-radius:12px;padding:12px;"></textarea>
@@ -605,7 +977,7 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
   🎥 Add Video
 </label>
 <input id="qt-home-post-video" type="file" accept="video/*" style="display:none;">
-   <label for="qt-home-post-photo">📷 Add Photo</label>
+   <label class="qt-home-add-photo" for="qt-home-post-photo"><i class="fa-solid fa-camera"></i> Add Photo</label>
 <input id="qt-home-post-photo" type="file" accept="image/*" style="display:none;" onchange="const p=document.getElementById('qt-photo-preview'); if(this.files[0]){p.src=URL.createObjectURL(this.files[0]);p.style.display='block';p.scrollIntoView({behavior:'smooth',block:'center'});}"> 
    <img id="qt-photo-preview" style="display:none;width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:10px;">
    <button type="button" onclick="qtShareMyStory()" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg,#00eaff,#a000ff,#ff38cf);color:white;font-weight:bold;opacity:.65;">Post</button>
@@ -618,6 +990,63 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
   </div>
 
 </section>
+<script>
+(function initFriendsStoryCircles(){
+  const source=document.getElementById('qt-story-list');
+  const target=document.getElementById('qt-friends-stories-list');
+  if(!source||!target)return;
+  const build=()=>{
+    const own=target.querySelector('.qt-story-circle-own');
+    target.replaceChildren();
+    if(own)target.appendChild(own);
+    const cards=Array.from(source.children).filter(el=>el&&el.nodeType===1);
+    if(!cards.length){
+      const status=document.createElement('span');
+      status.className='qt-stories-loading';
+      status.textContent=source.textContent.includes('No stories')?'No friends’ stories yet.':'Loading friends’ stories…';
+      target.appendChild(status);return;
+    }
+    const seen=new Set();
+    cards.forEach(card=>{
+      const nameNode=Array.from(card.children).find(el=>el.tagName==='DIV');
+      const avatar=Array.from(card.children).find(el=>el.tagName==='IMG');
+      const name=(nameNode?.textContent||'Member').trim();
+      const key=name.toLowerCase();
+      if(seen.has(key))return;seen.add(key);
+      const button=document.createElement('button');button.type='button';button.className='qt-story-circle';button.setAttribute('aria-label','View '+name+' story');
+      const ring=document.createElement('span');ring.className='qt-story-circle-avatar';
+      if(avatar?.src){const img=document.createElement('img');img.src=avatar.src;img.alt='';ring.appendChild(img);}
+      else{const initial=document.createElement('span');initial.className='qt-story-initial';initial.textContent=(name.charAt(0)||'M').toUpperCase();ring.appendChild(initial);}
+      const label=document.createElement('span');label.textContent=name;button.append(ring,label);
+      button.addEventListener('click',()=>{card.scrollIntoView({behavior:'smooth',block:'center'});card.style.outline='2px solid #7c3aed';setTimeout(()=>card.style.outline='',1400);});
+      target.appendChild(button);
+    });
+  };
+  const observer=new MutationObserver(build);observer.observe(source,{childList:true,subtree:true});
+  build();
+  document.addEventListener('DOMContentLoaded',build,{once:true});
+})();
+</script>
+<script>
+function qtOpenStoryChooser(){const d=document.getElementById('qt-story-chooser');if(d){d.hidden=false;document.body.style.overflow='hidden';}}
+function qtCloseStoryChooser(){const d=document.getElementById('qt-story-chooser');if(d){d.hidden=true;document.body.style.overflow='';}}
+function qtChooseTextStory(){qtCloseStoryChooser();const t=document.getElementById('qt-home-post-text');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>t.focus(),250);}}
+function qtChooseMediaStory(){qtCloseStoryChooser();const picker=document.getElementById('qt-story-media-picker');if(picker){picker.value='';picker.click();}}
+(function bindStoryMediaPicker(){
+ const picker=document.getElementById('qt-story-media-picker');
+ if(!picker)return;
+ picker.addEventListener('change',()=>{
+  const file=picker.files&&picker.files[0];if(!file)return;
+  const targetId=file.type.startsWith('video/')?'qt-home-post-video':'qt-home-post-photo';
+  const target=document.getElementById(targetId);if(!target)return;
+  try{const transfer=new DataTransfer();transfer.items.add(file);target.files=transfer.files;target.dispatchEvent(new Event('change',{bubbles:true}));}
+  catch(err){console.error('Could not prepare selected story media:',err);alert('Your browser could not prepare that file. Please use Add Photo or Add Video in the post composer.');return;}
+  if(file.type.startsWith('video/')){qtShareMyStory();}
+  else{const p=document.getElementById('qt-photo-preview');if(p){p.src=URL.createObjectURL(file);p.style.display='block';p.scrollIntoView({behavior:'smooth',block:'center'});}}
+ });
+})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')qtCloseStoryChooser();});
+</script>
 <!-- END QUE TAL HOMEPAGE -->
         <!-- STEP 3: VIDEO FEED -->
         <section id="view-feed" class="hidden w-full max-w-xl py-6 space-y-5" aria-label="Qué tal feed">
@@ -1006,7 +1435,7 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
             if (sb) await sb.auth.signOut();
             activeUser = null;
             qtClosePanel();
-            document.body.classList.remove('qt-feed-active');
+            document.body.classList.remove('qt-feed-active','qt-member-active');
             document.getElementById('quetal-install-guide').style.display = '';
             selectedInterests = [];
             $('view-onboarding').classList.add('hidden');
@@ -1059,12 +1488,36 @@ body.qt-feed-active .qt-feed-upload {bottom:max(5px,env(safe-area-inset-bottom))
             showToast('🎉 Welcome to Qué tal!');
         }
 
+      function qtSetActiveNav(name){document.querySelectorAll('[data-qt-nav]').forEach(b=>b.classList.toggle('active',b.dataset.qtNav===name));}
+      function qtNavigate(destination){
+        if(!activeUser)return;
+        if(destination==='home'){
+          qtClosePanel();$('view-feed').classList.add('hidden');$('view-feed').style.display='none';$('view-home').classList.remove('hidden');window.scrollTo(0,0);qtSetActiveNav('home');
+        }else if(destination==='reels'){
+          qtClosePanel();openReelsFromHome();qtSetActiveNav('reels');
+        }else if(destination==='search'){
+          qtSetActiveNav('search');qtOpenPanel('people');
+        }else if(destination==='notifications'){
+          qtSetActiveNav('notifications');qtOpenPanel('requests');
+        }else if(destination==='messages'){
+          qtSetActiveNav('messages');qtOpenPanel('chats');
+        }else if(destination==='profile'){
+          qtSetActiveNav('profile');qtOpenPanel('me');
+        }
+      }
+      function qtCreatePost(){
+        if(!activeUser)return;
+        qtClosePanel();$('view-feed').classList.add('hidden');$('view-feed').style.display='none';$('view-home').classList.remove('hidden');qtSetActiveNav('home');
+        const box=document.getElementById('qt-home-post-text');if(box){box.focus();box.scrollIntoView({behavior:'smooth',block:'center'});}
+      }
+
       function showFeed() {
           if (!activeUser) return;
 
 $('view-feed').style.display = 'none';          
             $('view-registration').classList.add('hidden');
             $('view-onboarding').classList.add('hidden');
+            document.body.classList.add('qt-member-active');
             $('view-home').classList.remove('hidden');
             document.body.classList.remove('qt-feed-active');
             document.getElementById('quetal-install-banner').style.display = 'none';
@@ -1081,6 +1534,7 @@ function openReelsFromHome() {
     $('view-home').classList.add('hidden');
   $('view-feed').classList.remove('hidden');
   $('view-feed').style.display = 'block';
+  qtSetActiveNav('reels');
 
   loadVideos();
   window.scrollTo(0, 0);
@@ -1090,6 +1544,7 @@ function openReelsFromHome() {
     $('view-feed').classList.add('hidden');
     $('view-feed').style.display = 'none';
     $('view-home').classList.remove('hidden');
+    qtSetActiveNav('home');
     window.scrollTo(0, 0);
   }
 });
@@ -1798,6 +2253,7 @@ function openReelsFromHome() {
           if(qtChatCleanup){qtChatCleanup();qtChatCleanup=null;}
           if(!fromHistory && (qtCurrentPanel?.type!==type||qtCurrentPanel?.uid!==uid))history.pushState({qtPanel:{type,uid}},'');
           document.getElementById('qt-social-panel').classList.toggle('qt-conversation',type==='chat');
+          document.getElementById('qt-social-panel').classList.toggle('qt-messages-home',type==='chats'||type==='chat');
           qtCurrentPanel={type,uid};
           qtConversationRefresh=null;
           qtStopLive();qtApplyTheme();
@@ -1923,6 +2379,29 @@ function openReelsFromHome() {
           });
           qtSocialBody().replaceChildren(search.wrap,find,results);
         }
+
+        async function qtOpenNewChatDialog(){
+          const dlg=el('dialog','qt-new-message-dialog');
+          const head=el('div','qt-new-message-head');
+          head.append(el('strong','','New message'));
+          const close=el('button','','×');close.type='button';close.setAttribute('aria-label','Close');close.onclick=()=>dlg.close();head.append(close);
+          const search=el('input','qt-messages-search');search.type='search';search.placeholder='Search friends or find someone new…';
+          const list=el('div','qt-new-message-list');
+          const footer=el('div','qt-new-message-footer');
+          const find=qtBtn('Find someone new',()=>{dlg.close();qtOpenPanel('people');},true);
+          footer.append(find);dlg.append(head,search,list,footer);
+          dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+          dlg.addEventListener('close',()=>dlg.remove());
+          document.body.append(dlg);dlg.showModal();
+          try{
+            const {data,error}=await sb.from('qt_message_requests').select('id,sender_id,recipient_id').eq('status','accepted').or(`sender_id.eq.${activeUser.id},recipient_id.eq.${activeUser.id}`).limit(100);
+            if(error)throw error;
+            const people=await Promise.all((data||[]).map(async r=>{const uid=r.sender_id===activeUser.id?r.recipient_id:r.sender_id;return {uid,p:await qtReadProfile(uid)};}));
+            const unique=[...new Map(people.map(x=>[x.uid,x])).values()];
+            const render=()=>{const q=search.value.trim().toLowerCase();list.replaceChildren();const matches=unique.filter(x=>(x.p?.display_name||'Member').toLowerCase().includes(q));if(!matches.length)list.append(el('p','qt-social-mini','No matching friends. Use “Find someone new” to search all members.'));matches.forEach(x=>{const name=x.p?.display_name||'Member';const row=el('button','qt-new-message-person');row.type='button';row.append(qtAvatar(x.p,name),el('strong','',name));row.onclick=()=>{dlg.close();qtOpenPanel('chat',x.uid);};list.append(row);});};
+            search.oninput=render;render();
+          }catch(e){list.append(el('p','qt-social-mini','Could not load friends: '+e.message));}
+        }
         async function qtShowChats(){
           if(qtCurrentPanel?.type!=='chats')return;
           const body=qtSocialBody();
@@ -1937,16 +2416,39 @@ function openReelsFromHome() {
           }));
           if(qtCurrentPanel?.type!=='chats')return;
           entries.sort((a,b)=>(b.last?.created_at||'').localeCompare(a.last?.created_at||''));
-          const actions=qtRow(qtBtn('Message requests',()=>qtOpenPanel('requests')),qtBtn('Find people',()=>qtOpenPanel('people'),true),qtBtn('🔔 Enable phone alerts',qtEnableNotifications,true));
-          const list=el('div','qt-chat-list');
-          if(!entries.length)list.append(el('p','qt-social-mini','No conversations yet. Search for a member and send a message request.'));
-          entries.forEach(e=>{
-            const name=e.p?.display_name||'Member';const item=el('button','qt-chat-item'+(e.unread?' qt-unread':''));item.type='button';item.onclick=()=>qtOpenPanel('chat',e.other);
-            const info=el('div','qt-chat-info');info.append(el('span','qt-chat-name',name),el('span','qt-chat-preview',e.last?(e.last.sender_id===activeUser.id?'You: ':'')+(e.last.body?.startsWith(qtMediaPrefix)?'📎 Attachment':e.last.body):'Start your conversation'));
-            const side=el('div','qt-chat-side');side.append(el('span','qt-social-mini',qtWhen(e.last?.created_at)));if(e.unread)side.append(el('span','qt-chat-count',String(e.unread)));
-            item.append(qtAvatar(e.p,name),info,side);list.append(item);
-          });
-          body.replaceChildren(qtThemePicker(),actions,list);
+          const frequent=entries.filter(e=>!!e.last);
+          const friends=entries.filter(e=>!e.last);
+          const shell=el('div','qt-messages-layout');
+          const left=el('aside','qt-messages-sidebar');
+          const top=el('div','qt-messages-heading');
+          const title=el('strong','qt-messages-account',activeUser.user_metadata?.username||'Qué tal');
+          const plus=el('button','qt-new-chat-btn','＋');plus.type='button';plus.title='Start a new chat';plus.setAttribute('aria-label','Start a new chat');plus.onclick=()=>qtOpenNewChatDialog();
+          top.append(title,plus);
+          const search=el('input','qt-messages-search');search.type='search';search.placeholder='Search messages or friends';search.setAttribute('aria-label','Search messages or friends');
+          const tools=el('div','qt-messages-tools');
+          tools.append(qtBtn('Message requests',()=>qtOpenPanel('requests'),true),qtBtn('🔔 Alerts',qtEnableNotifications,true));
+          const list=el('div','qt-messages-list');
+          function addSection(label,items,emptyText){
+            const heading=el('h3','qt-messages-section-title',label);list.append(heading);
+            if(!items.length){list.append(el('p','qt-social-mini qt-messages-empty',emptyText));return;}
+            items.forEach(e=>{
+              const name=e.p?.display_name||'Member';
+              const item=el('button','qt-chat-item qt-messages-person'+(e.unread?' qt-unread':''));item.type='button';item.onclick=()=>qtOpenPanel('chat',e.other);
+              const info=el('div','qt-chat-info');
+              info.append(el('span','qt-chat-name',name),el('span','qt-chat-preview',e.last?(e.last.sender_id===activeUser.id?'You: ':'')+(e.last.body?.startsWith(qtMediaPrefix)?'📎 Attachment':e.last.body):'Friend on Qué tal'));
+              const side=el('div','qt-chat-side');if(e.last)side.append(el('span','qt-social-mini',qtWhen(e.last.created_at)));if(e.unread)side.append(el('span','qt-chat-count',String(e.unread)));
+              item.append(qtAvatar(e.p,name),info,side);list.append(item);
+            });
+          }
+          addSection('Frequent chats',frequent,'Your recent conversations will appear here.');
+          addSection('Friends',friends,'Find people to connect with and start a conversation.');
+          search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();list.querySelectorAll('.qt-messages-person').forEach(item=>{item.hidden=!!q&&!item.textContent.toLowerCase().includes(q);});list.querySelectorAll('.qt-messages-section-title').forEach(h=>{let next=h.nextElementSibling,visible=false;while(next&&!next.classList.contains('qt-messages-section-title')){if(!next.hidden)visible=true;next=next.nextElementSibling;}h.hidden=!!q&&!visible;});});
+          left.append(top,search,tools,list);
+          const right=el('section','qt-messages-empty-state');
+          const icon=el('div','qt-messages-empty-icon','➤');
+          right.append(icon,el('h2','', 'Your messages'),el('p','', 'Select a conversation to start chatting.'),qtBtn('Send message',()=>qtOpenPanel('people'),true));
+          shell.append(left,right);
+          body.replaceChildren(shell);
         }
         async function qtShowRequests(){
           const body=qtSocialBody();body.replaceChildren();
@@ -2066,7 +2568,23 @@ const post=async(message,target=rId)=>{
           box.addEventListener('pointerdown',e=>{if(!header.contains(e.target))closeMenu();});
           const normalHeader=()=>{delete header.dataset.selecting;list.querySelectorAll('.qt-selected').forEach(n=>n.classList.remove('qt-selected'));const avatarButton=el('button','qt-avatar-button');avatarButton.type='button';avatarButton.setAttribute('aria-label','Open profile picture');avatarButton.append(qtAvatar(profile,name));avatarButton.onclick=photoOpen;identity.onclick=infoOpen;identity.setAttribute('role','button');identity.tabIndex=0;identity.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();infoOpen();}};header.replaceChildren(icon('arrow-left','All chats',qtBack),avatarButton,identity,icon('ellipsis-vertical','More options',()=>menu()),popup);closeMenu();};normalHeader();
           const selectMessage=(m,bubble)=>{window.getSelection()?.removeAllRanges();list.querySelectorAll('.qt-selected').forEach(n=>n.classList.remove('qt-selected'));bubble.classList.add('qt-selected');header.dataset.selecting='1';header.replaceChildren(icon('arrow-left','Cancel selection',normalHeader),el('strong','','1'),icon('copy','Copy',async()=>{try{await navigator.clipboard.writeText(m.body);normalHeader();}catch(e){mediaStatus.textContent=e.message;}}),icon('share','Forward',async()=>{const {data,error}=await sb.from('qt_message_requests').select('id,sender_id,recipient_id').eq('status','accepted').or(`sender_id.eq.${activeUser.id},recipient_id.eq.${activeUser.id}`);if(error){mediaStatus.textContent=error.message;return;}tray.replaceChildren(el('strong','','Forward to'));tray.classList.remove('hidden');for(const r of data||[]){const p=await qtReadProfile(r.sender_id===activeUser.id?r.recipient_id:r.sender_id);tray.append(qtBtn(p?.display_name||'Member',async()=>{try{await post(m.body,r.id);tray.classList.add('hidden');normalHeader();mediaStatus.textContent='Forwarded';}catch(e){mediaStatus.textContent=e.message;}},true));}}),icon('trash','Delete',()=>{tray.replaceChildren();tray.classList.remove('hidden');tray.append(qtBtn('Delete for me (this device)',()=>{localStorage.setItem('qt-hidden:'+activeUser.id+':'+m.id,'1');bubble.parentElement.remove();normalHeader();tray.classList.add('hidden');},true));if(m.sender_id===activeUser.id)tray.append(qtBtn('Delete for everyone',async()=>{if(!confirm('Delete this message for everyone?'))return;const {data,error}=await sb.from('qt_messages').delete().eq('id',m.id).eq('sender_id',activeUser.id).select('id');if(error||!data?.length){mediaStatus.textContent=error?.message||'Server does not permit deletion.';return;}notify();await refresh();normalHeader();tray.classList.add('hidden');},true));}));};
-          const pill=el('div','qt-pill');pill.append(icon('face-smile','Emoji',()=>showTray('emoji')),input,icon('paperclip','Attachments',()=>showTray('attachments')),cameraButton);const composer=el('div','qt-composer');composer.append(pill,send);box.append(header,list,typing,status,tray,mediaStatus,composer);body.append(box);qtStartLive(other,rId,presence,typing,refresh);qtChatCleanup=()=>{alive=false;cancelled=true;clearInterval(timer);clearTimeout(typingTimeout);if(recorder?.state==='recording')recorder.stop();stream?.getTracks().forEach(t=>t.stop());if(previewUrl)URL.revokeObjectURL(previewUrl);};await refresh();
+          const voiceCall=icon('phone','Voice call',()=>qtSocialMsg('Voice calling is not connected yet. A secure call-signalling service is required.'));
+          const videoCall=icon('video','Video call',()=>qtSocialMsg('Video calling is not connected yet. A secure call-signalling service is required.'));
+          header.append(voiceCall,videoCall);
+          const pill=el('div','qt-pill');pill.append(icon('face-smile','Emoji',()=>showTray('emoji')),input,icon('paperclip','Attachments',()=>showTray('attachments')),cameraButton);const composer=el('div','qt-composer');composer.append(pill,send);
+          box.append(header,list,typing,status,tray,mediaStatus,composer);
+          const chatLayout=el('div','qt-chat-layout');
+          const chatSidebar=el('aside','qt-chat-sidebar');
+          const sideHead=el('div','qt-messages-heading');sideHead.append(el('strong','qt-messages-account','Messages'));
+          const sidePlus=el('button','qt-new-chat-btn','＋');sidePlus.type='button';sidePlus.title='New message';sidePlus.onclick=qtOpenNewChatDialog;sideHead.append(sidePlus);
+          const sideSearch=el('input','qt-messages-search');sideSearch.placeholder='Search messages or friends';sideSearch.type='search';
+          const sideList=el('div','qt-messages-list');
+          const {data:sideReqs}=await sb.from('qt_message_requests').select('id,sender_id,recipient_id').eq('status','accepted').or(`sender_id.eq.${activeUser.id},recipient_id.eq.${activeUser.id}`).limit(100);
+          const sideEntries=await Promise.all((sideReqs||[]).map(async r=>{const uid=r.sender_id===activeUser.id?r.recipient_id:r.sender_id;const [p,res]=await Promise.all([qtReadProfile(uid),sb.from('qt_messages').select('body,created_at,sender_id').eq('request_id',r.id).order('created_at',{ascending:false}).limit(1)]);return {uid,p,last:res.data?.[0]};}));
+          sideEntries.sort((a,b)=>(b.last?.created_at||'').localeCompare(a.last?.created_at||''));
+          sideEntries.forEach(x=>{const n=x.p?.display_name||'Member';const b=el('button','qt-chat-item qt-messages-person'+(x.uid===other?' qt-current-chat':''));b.type='button';b.append(qtAvatar(x.p,n),el('span','qt-chat-name',n));b.onclick=()=>qtOpenPanel('chat',x.uid);sideList.append(b);});
+          sideSearch.oninput=()=>{const q=sideSearch.value.toLowerCase();sideList.querySelectorAll('button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q));};
+          chatSidebar.append(sideHead,sideSearch,sideList);chatLayout.append(chatSidebar,box);body.replaceChildren(chatLayout);qtStartLive(other,rId,presence,typing,refresh);qtChatCleanup=()=>{alive=false;cancelled=true;clearInterval(timer);clearTimeout(typingTimeout);if(recorder?.state==='recording')recorder.stop();stream?.getTracks().forEach(t=>t.stop());if(previewUrl)URL.revokeObjectURL(previewUrl);};await refresh();
         }
         if(window.visualViewport){const fit=()=>{const p=document.getElementById('qt-social-panel');p.style.height=p.classList.contains('qt-conversation')?visualViewport.height+'px':'';};visualViewport.addEventListener('resize',fit);new MutationObserver(fit).observe(document.getElementById('qt-social-panel'),{attributes:true,attributeFilter:['class']});}
         function qtSelectRecordedVideo(input){
@@ -2651,5 +3169,697 @@ if (document.readyState === 'loading') {
   qtLoadStories();
 }
     </script>
+
+
+<!-- Balanced Qué tal palette and functional appearance selector -->
+<style>
+:root{
+  --qt-purple:#6426bd;--qt-purple-dark:#48208f;--qt-pink:#b72c98;
+  --qt-cyan:#08a8bd;--qt-blue:#3265bd;--qt-black:#17121f;--qt-line:#d9c8eb;--qt-ink:#241d2c;--qt-muted:#766d80;
+  /* Brand gradient matched to the supplied Qué tal reference: teal → blue → violet → magenta. */
+  --qt-accent-gradient:linear-gradient(110deg,#08a8bd 0%,#3265bd 31%,#6518b8 64%,#b72c98 100%);
+  --qt-logo-gradient:linear-gradient(135deg,#08c5dc 0%,#3265df 48%,#8b20ed 100%);
+}
+/* Light is the default appearance: white surfaces with restrained, evenly balanced accents. */
+body.qt-member-active{background:#fff!important;color:var(--qt-ink)!important}
+body.qt-member-active>header{background:#fff!important;border-color:#e8deef!important;color:var(--qt-ink)!important}
+body.qt-member-active>header h1{color:#7650a8!important}
+body.qt-member-active>header .bg-gradient-to-tr{background:var(--qt-accent-gradient)!important;box-shadow:0 2px 9px #7650b822!important}
+body.qt-member-active>header .bg-gradient-to-tr i{color:#fff!important}
+body.qt-member-active>header select{background:#fff!important;color:var(--qt-ink)!important;border-color:#dfd2eb!important}
+body.qt-member-active .qt-member-sidebar,body.qt-member-active .qt-mobile-nav{background:#fff!important;border-color:#e8deef!important}
+body.qt-member-active .qt-member-nav button{background:#fff!important;color:#51465d!important}
+body.qt-member-active .qt-member-nav button i,body.qt-member-active .qt-mobile-nav button i{color:#8a5bb5!important}
+body.qt-member-active .qt-member-nav button:hover,body.qt-member-active .qt-member-nav button.active{background:#f5f0fa!important;border-color:#d9c8e8!important;color:#64458e!important}
+body.qt-member-active .qt-header-create,body.qt-member-active .qt-member-create{background:var(--qt-accent-gradient)!important;box-shadow:0 3px 10px #8654a522!important;color:#fff!important}
+body.qt-member-active #view-home>div,body.qt-member-active .qt-friends-stories{background:#fff!important;border:1px solid #e8deef!important;color:var(--qt-ink)!important;box-shadow:0 3px 15px #39205d08!important}
+body.qt-member-active #view-home h2,body.qt-member-active #view-home h3,body.qt-member-active .qt-friends-stories-heading h3{color:var(--qt-ink)!important}
+body.qt-member-active #view-home p,body.qt-member-active .qt-friends-stories-heading span{color:var(--qt-muted)!important}
+body.qt-member-active #view-home textarea,body.qt-member-active #view-home input:not([type=file]){background:#fff!important;color:var(--qt-ink)!important;border-color:#dfd2eb!important}
+body.qt-member-active #view-home label{border-color:#b99bd2!important;color:#7650a8!important;background:#fff!important}
+body.qt-member-active #view-home button{border-color:#d9c8e8}
+body.qt-member-active .qt-story-circle{color:var(--qt-ink)!important}
+body.qt-member-active .qt-story-circle-avatar{background:var(--qt-accent-gradient)!important;box-shadow:0 2px 8px #8654a522!important}
+body.qt-member-active .qt-story-circle-avatar img,body.qt-member-active .qt-story-circle-avatar .qt-story-initial{background:#f7f3fa!important;border-color:#fff!important;color:#7650a8!important}
+body.qt-member-active .qt-story-circle-own .qt-story-circle-avatar{background:var(--qt-accent-gradient)!important}
+body.qt-member-active .qt-story-circle-own .qt-story-circle-avatar i{background:#f7f3fa!important;color:#7650a8!important;border-color:#fff!important}
+body.qt-member-active #qt-story-list>div{background:#faf8fc!important;border-color:#e5d9ef!important;color:var(--qt-ink)!important}
+body.qt-member-active #qt-story-list button{background:#fff!important;border-color:#d9c8e8!important;color:#7650a8!important}
+body.qt-member-active #qt-social-panel,body.qt-member-active #qt-social-panel.qt-theme-neon,body.qt-member-active #qt-social-panel.qt-theme-dark,body.qt-member-active #qt-social-panel.qt-theme-light{background:#fff!important;background-image:none!important;color:var(--qt-ink)!important}
+body.qt-member-active #qt-social-panel .qt-social-card,body.qt-member-active #qt-social-panel .qt-chat-item,body.qt-member-active #qt-social-panel .qt-chat-messages,body.qt-member-active #qt-social-panel .qt-status-item{background:#faf8fc!important;color:var(--qt-ink)!important;border-color:#e4d9ef!important}
+body.qt-member-active #qt-social-panel input,body.qt-member-active #qt-social-panel textarea,body.qt-member-active #qt-social-panel select{background:#fff!important;color:var(--qt-ink)!important;border-color:#dfd2eb!important}
+body.qt-member-active #qt-social-panel .qt-mine .qt-message-bubble{background:#7956bd!important;color:#fff!important}
+body.qt-member-active #qt-social-panel .qt-theirs .qt-message-bubble{background:#f0eaf5!important;color:var(--qt-ink)!important}
+.qt-mode-wrap{position:relative;display:inline-flex;align-items:center}
+.qt-mode-button{width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #d9c8e8;background:#fff;color:#7650a8;font-size:10px;font-weight:750;cursor:pointer;box-shadow:0 2px 8px #7650b814}
+.qt-mode-button i{font-size:18px}
+.qt-mode-button:hover{background:#f7f2fb;border-color:#b99bd2}
+.qt-mode-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:100;min-width:155px;padding:6px;background:#fff;border:1px solid #e4d9ef;border-radius:13px;box-shadow:0 10px 28px #20142a24}
+.qt-mode-menu[hidden]{display:none!important}
+.qt-mode-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:9px;background:#fff;color:#34283e;text-align:left;font-size:13px;cursor:pointer}
+.qt-mode-menu button:hover{background:#f5eff9}
+/* Dark theme is an explicit user choice, not the initial page background. */
+body.qt-member-active.qt-dark-mode{background:#17121f!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode>header,body.qt-member-active.qt-dark-mode .qt-member-sidebar,body.qt-member-active.qt-dark-mode .qt-mobile-nav{background:#211a2a!important;border-color:#493654!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode>header h1{color:#e5b4ed!important}
+body.qt-member-active.qt-dark-mode>header select{background:#2b2235!important;color:#fff!important;border-color:#795a91!important}
+body.qt-member-active.qt-dark-mode .qt-member-nav button{background:#211a2a!important;color:#eee5f3!important}
+body.qt-member-active.qt-dark-mode .qt-member-nav button i,body.qt-member-active.qt-dark-mode .qt-mobile-nav button i{color:#d18ad2!important}
+body.qt-member-active.qt-dark-mode .qt-member-nav button:hover,body.qt-member-active.qt-dark-mode .qt-member-nav button.active{background:#382943!important;border-color:#a66eb4!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode .qt-header-create,body.qt-member-active.qt-dark-mode .qt-member-create{background:var(--qt-accent-gradient)!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode #view-home>div,body.qt-member-active.qt-dark-mode .qt-friends-stories{background:#211a2a!important;border-color:#493654!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #view-home h2,body.qt-member-active.qt-dark-mode #view-home h3,body.qt-member-active.qt-dark-mode .qt-friends-stories-heading h3{color:#fff!important}
+body.qt-member-active.qt-dark-mode #view-home p,body.qt-member-active.qt-dark-mode .qt-friends-stories-heading span{color:#c9bbd1!important}
+body.qt-member-active.qt-dark-mode #view-home textarea,body.qt-member-active.qt-dark-mode #view-home input:not([type=file]){background:#17121f!important;color:#fff!important;border-color:#795a91!important}
+body.qt-member-active.qt-dark-mode #view-home label{background:#2b2235!important;border-color:#9b72b1!important;color:#edc4ee!important}
+body.qt-member-active.qt-dark-mode .qt-story-circle{color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode .qt-story-circle-avatar img,body.qt-member-active.qt-dark-mode .qt-story-circle-avatar .qt-story-initial{background:#2b2235!important;border-color:#211a2a!important;color:#edc4ee!important}
+body.qt-member-active.qt-dark-mode .qt-story-circle-own .qt-story-circle-avatar i{background:#2b2235!important;color:#edc4ee!important;border-color:#211a2a!important}
+body.qt-member-active.qt-dark-mode #qt-story-list>div{background:#2b2235!important;border-color:#493654!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-story-list button{background:#211a2a!important;border-color:#795a91!important;color:#edc4ee!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel,body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-neon,body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-dark,body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-light{background:#17121f!important;background-image:none!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-social-card,body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-item,body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-messages,body.qt-member-active.qt-dark-mode #qt-social-panel .qt-status-item{background:#211a2a!important;color:#f7f1fb!important;border-color:#493654!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel input,body.qt-member-active.qt-dark-mode #qt-social-panel textarea,body.qt-member-active.qt-dark-mode #qt-social-panel select{background:#17121f!important;color:#fff!important;border-color:#795a91!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-mine .qt-message-bubble{background:#7956bd!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-theirs .qt-message-bubble{background:#3b3045!important;color:#fff!important}
+body.qt-member-active.qt-dark-mode .qt-mode-button{background:#2b2235;color:#f0c4ef;border-color:#795a91}
+body.qt-member-active.qt-dark-mode .qt-mode-menu{background:#211a2a;border-color:#493654}
+body.qt-member-active.qt-dark-mode .qt-mode-menu button{background:#211a2a;color:#f7f1fb}
+body.qt-member-active.qt-dark-mode .qt-mode-menu button:hover{background:#382943}
+@media(max-width:899px){.qt-mode-button{width:46px;height:46px;font-size:9px}.qt-mode-button i{font-size:15px}.qt-header-actions{gap:7px!important}}
+/* Match the supplied Qué tal brand colours consistently across both themes. */
+body.qt-member-active>header .qt-brand-refresh,
+body.qt-member-active>header .bg-gradient-to-tr{background:var(--qt-logo-gradient)!important;box-shadow:0 3px 12px #3265bd35!important}
+body.qt-member-active .qt-header-create,
+body.qt-member-active .qt-member-create,
+body.qt-member-active #view-home button[type="submit"]{background:var(--qt-accent-gradient)!important;color:#fff!important;border:0!important}
+body.qt-member-active #view-home button,
+body.qt-member-active .qt-member-nav button.active,
+body.qt-member-active .qt-mobile-nav button.active{--qt-outline:var(--qt-accent-gradient)}
+body.qt-member-active #view-home label,
+body.qt-member-active #view-home .qt-story-circle-avatar,
+body.qt-member-active .qt-story-circle-avatar{border-color:#6b35bd!important}
+body.qt-member-active .qt-mode-button{border-color:#7650bd;color:#6426bd}
+body.qt-member-active.qt-dark-mode .qt-mode-button{border-color:#9a62d6;color:#f2dfff}
+body.qt-member-active .qt-header-create:hover,
+body.qt-member-active .qt-member-create:hover{filter:brightness(1.06)}
+/* Mobile header: separate centered brand and evenly spaced controls to prevent overlap. */
+@media(max-width:640px){
+  body.qt-member-active>header{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:9px!important;min-height:0!important;
+    padding:9px 12px 10px!important;
+  }
+  body.qt-member-active>header .qt-header-brand{
+    position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:center!important;align-self:center!important;gap:8px!important;
+    width:100%!important;margin:0!important;white-space:nowrap!important;
+  }
+  body.qt-member-active>header .qt-header-brand>.w-10{
+    order:1!important;width:38px!important;height:38px!important;flex:0 0 38px!important;
+  }
+  body.qt-member-active>header .qt-header-brand>div:last-child{
+    order:2!important;display:block!important;text-align:left!important;
+  }
+  body.qt-member-active>header .qt-header-brand h1{font-size:18px!important;line-height:1.1!important}
+  body.qt-member-active>header .qt-header-brand p{display:none!important}
+  body.qt-member-active>header .qt-header-actions{
+    display:flex!important;position:relative!important;z-index:3!important;
+    width:100%!important;justify-content:center!important;align-items:center!important;
+    gap:12px!important;margin:0!important;
+  }
+  body.qt-member-active .qt-header-create{
+    width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;
+    border-radius:50%!important;gap:0!important;font-size:18px!important;
+  }
+  body.qt-member-active .qt-header-create span{display:none!important}
+  body.qt-member-active .qt-mode-button{width:44px!important;height:44px!important;flex:0 0 44px!important}
+  body.qt-member-active>header .qt-header-actions select{
+    width:118px!important;max-width:118px!important;min-width:0!important;
+    padding:9px 22px 9px 8px!important;font-size:11px!important;
+  }
+}
+@media(min-width:641px) and (max-width:899px){
+  body.qt-member-active>header .qt-header-brand{left:50%!important;top:25px!important;transform:translate(-50%,-50%)!important}
+  body.qt-member-active>header .qt-header-actions{gap:8px!important}
+}
+</style>
+<script>
+(function initQtAppearancePicker(){
+  const body=document.body;
+  const button=document.getElementById('qt-mode-button');
+  const menu=document.getElementById('qt-mode-menu');
+  if(!button||!menu)return;
+  const apply=(mode)=>{
+    const dark=mode==='dark';
+    body.classList.toggle('qt-dark-mode',dark);
+    try{localStorage.setItem('qt-member-mode-v4',dark?'dark':'light');}catch(e){}
+    button.setAttribute('aria-label',dark?'Mode: dark theme':'Mode: light theme');
+    menu.querySelectorAll('[data-qt-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.qtMode===mode)));
+  };
+  let saved='dark';
+  try{saved=localStorage.getItem('qt-member-mode-v4')||'dark';}catch(e){}
+  apply(saved);
+  button.addEventListener('click',()=>{
+    const open=menu.hidden;
+    menu.hidden=!open;
+    button.setAttribute('aria-expanded',String(open));
+  });
+  menu.querySelectorAll('[data-qt-mode]').forEach(item=>item.addEventListener('click',()=>{
+    apply(item.dataset.qtMode);
+    menu.hidden=true;
+    button.setAttribute('aria-expanded','false');
+  }));
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('.qt-mode-wrap')){menu.hidden=true;button.setAttribute('aria-expanded','false');}
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){menu.hidden=true;button.setAttribute('aria-expanded','false');}
+  });
+})();
+</script>
+
+
+<style id="qt-final-theme-contrast-fix">
+/* First visit always opens in the clean light theme; users can still choose dark mode. */
+body.qt-member-active:not(.qt-dark-mode){background:#f7f5fa!important;color:#21182b!important}
+body.qt-member-active:not(.qt-dark-mode)>header,
+body.qt-member-active:not(.qt-dark-mode) .qt-member-sidebar,
+body.qt-member-active:not(.qt-dark-mode) .qt-mobile-nav{background:#fff!important;color:#30243a!important;border-color:#e7deef!important}
+body.qt-member-active:not(.qt-dark-mode) .qt-member-nav button{background:transparent!important;color:#51445f!important;border:1px solid transparent!important}
+body.qt-member-active:not(.qt-dark-mode) .qt-member-nav button i{color:#7540c8!important}
+body.qt-member-active:not(.qt-dark-mode) .qt-member-nav button:hover,
+body.qt-member-active:not(.qt-dark-mode) .qt-member-nav button.active{background:#f0e8fa!important;color:#572d91!important;border:1px solid #d7c5eb!important}
+body.qt-member-active:not(.qt-dark-mode) .qt-mobile-nav button{color:#51445f!important}
+body.qt-member-active:not(.qt-dark-mode) #view-home>div,
+body.qt-member-active:not(.qt-dark-mode) .qt-friends-stories{background:#fff!important;color:#21182b!important;border-color:#e3d8ec!important}
+body.qt-member-active:not(.qt-dark-mode) #view-home h2,
+body.qt-member-active:not(.qt-dark-mode) #view-home h3,
+body.qt-member-active:not(.qt-dark-mode) #view-home p,
+body.qt-member-active:not(.qt-dark-mode) .qt-friends-stories-heading h3{color:#30243a!important}
+body.qt-member-active:not(.qt-dark-mode) #view-home textarea,
+body.qt-member-active:not(.qt-dark-mode) #view-home input:not([type=file]){background:#fff!important;color:#21182b!important;border-color:#cdb9df!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-theme-neon,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-theme-dark,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-theme-light{background:#f8f6fb!important;color:#241b2d!important}
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel h1,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel h2,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel h3,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel label,
+body.qt-member-active:not(.qt-dark-mode) #qt-social-panel p{color:#30243a!important}
+/* Dark mode: use dark purple selection states and force readable foreground text. */
+body.qt-member-active.qt-dark-mode>header,
+body.qt-member-active.qt-dark-mode .qt-member-sidebar,
+body.qt-member-active.qt-dark-mode .qt-mobile-nav{background:#17111f!important;color:#f8f3ff!important;border-color:#493653!important}
+body.qt-member-active.qt-dark-mode .qt-member-nav button,
+body.qt-member-active.qt-dark-mode .qt-mobile-nav button{background:#211a2a!important;color:#f5edf9!important;border:1px solid #493653!important}
+body.qt-member-active.qt-dark-mode .qt-member-nav button i,
+body.qt-member-active.qt-dark-mode .qt-mobile-nav button i{color:#d69bea!important}
+body.qt-member-active.qt-dark-mode .qt-member-nav button:hover,
+body.qt-member-active.qt-dark-mode .qt-member-nav button.active,
+body.qt-member-active.qt-dark-mode .qt-mobile-nav button.active{background:#493052!important;color:#fff!important;border:1px solid #a66eb4!important;box-shadow:inset 0 0 0 1px #a66eb455!important}
+body.qt-member-active.qt-dark-mode .qt-member-nav button:hover *,
+body.qt-member-active.qt-dark-mode .qt-member-nav button.active *{color:#fff!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-neon,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-dark,
+body.qt-member-active.qt-dark-mode #qt-social-panel.qt-theme-light{background:#17121f!important;color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel h1,
+body.qt-member-active.qt-dark-mode #qt-social-panel h2,
+body.qt-member-active.qt-dark-mode #qt-social-panel h3,
+body.qt-member-active.qt-dark-mode #qt-social-panel h4,
+body.qt-member-active.qt-dark-mode #qt-social-panel label,
+body.qt-member-active.qt-dark-mode #qt-social-panel p,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-social-inner,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-social-card,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-chat-item{color:#f7f1fb!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel input,
+body.qt-member-active.qt-dark-mode #qt-social-panel textarea,
+body.qt-member-active.qt-dark-mode #qt-social-panel select{background:#211a2a!important;color:#fff!important;border-color:#795a91!important}
+body.qt-member-active.qt-dark-mode #qt-social-panel button{color:#f7f1fb}
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-social-secondary,
+body.qt-member-active.qt-dark-mode #qt-social-panel .qt-notification-btn{background:#382943!important;color:#fff!important;border-color:#795a91!important}
+</style>
+<!-- Final responsive header and complete dark-mode surface overrides -->
+<style>
+/* Keep the two header rows separate on narrow screens: brand first, controls second. */
+@media (max-width: 640px) {
+  body.qt-member-active > header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    justify-items: center !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 10px 12px 12px !important;
+    box-sizing: border-box !important;
+  }
+  body.qt-member-active > header .qt-header-brand {
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 9px !important;
+    white-space: nowrap !important;
+  }
+  body.qt-member-active > header .qt-header-brand > .w-10 {
+    order: 1 !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+  }
+  body.qt-member-active > header .qt-header-brand > div:last-child {
+    order: 2 !important;
+    display: block !important;
+    text-align: left !important;
+    min-width: 0 !important;
+  }
+  body.qt-member-active > header .qt-header-brand h1 {
+    font-size: 18px !important;
+    line-height: 1.1 !important;
+  }
+  body.qt-member-active > header .qt-header-brand p { display: none !important; }
+  body.qt-member-active > header .qt-header-actions {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-wrap: nowrap !important;
+  }
+  body.qt-member-active > header .qt-header-create {
+    width: 42px !important; height: 42px !important; min-width: 42px !important;
+    padding: 0 !important; border-radius: 50% !important; flex: 0 0 42px !important;
+  }
+  body.qt-member-active > header .qt-header-create span { display: none !important; }
+  body.qt-member-active > header .qt-mode-button {
+    width: 42px !important; height: 42px !important; flex: 0 0 42px !important;
+  }
+  body.qt-member-active > header .qt-header-actions select {
+    width: 116px !important; min-width: 116px !important; max-width: 116px !important;
+    box-sizing: border-box !important; font-size: 11px !important;
+  }
+}
+
+/* Dark mode must also recolour Story Space cards whose original markup has inline white backgrounds. */
+body.qt-member-active.qt-dark-mode #view-home > div:has(>#qt-story-list),
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list > div,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list > div > div,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list > div > section {
+  background: #211a2a !important;
+  background-image: none !important;
+  color: #f7f1fb !important;
+  border-color: #493654 !important;
+}
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list p,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list span,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list strong,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list h3,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list h4 {
+  color: #f7f1fb !important;
+}
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list button {
+  background: #30243b !important;
+  color: #f0c4ef !important;
+  border-color: #795a91 !important;
+}
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list img,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list video {
+  background: #17121f !important;
+}
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list a { color: #e7b6ff !important; }
+</style>
+
+<!-- Mobile header controls aligned to the top-right as requested. -->
+<style>
+@media (max-width: 640px) {
+  body.qt-member-active > header .qt-header-actions {
+    width: 100% !important;
+    justify-content: flex-end !important;
+    align-self: stretch !important;
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+    box-sizing: border-box !important;
+    gap: 10px !important;
+  }
+}
+</style>
+
+
+<!-- Brand alignment, world icon, and stronger navigation outlines -->
+<style>
+:root{
+  --qt-logo-gradient:linear-gradient(135deg,#08c5dc 0%,#3265df 48%,#8b20ed 100%);
+  --qt-accent-gradient:linear-gradient(110deg,#08a8bd 0%,#3265bd 31%,#6518b8 64%,#b72c98 100%);
+  --qt-outline-dark:#68418f;
+}
+/* Keep the bolt mark on the exact cyan-blue-purple brand gradient. */
+body.qt-member-active > header .qt-brand-refresh,
+body.qt-member-active > header .qt-header-brand > .w-10,
+body.qt-member-active > header .bg-gradient-to-tr{
+  background:var(--qt-logo-gradient)!important;
+  border:0!important;
+  box-shadow:0 3px 12px #3265bd35!important;
+}
+/* Brand-coloured world icon beside the welcome heading. */
+body.qt-member-active .qt-brand-globe{
+  display:inline-block;
+  font-size:.95em;
+  background:var(--qt-logo-gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  filter:drop-shadow(0 1px 1px #3265bd22);
+}
+/* Darker, clearer outlines for the six primary navigation choices. */
+body.qt-member-active .qt-member-nav button{
+  border:1.5px solid #c3acd8!important;
+}
+body.qt-member-active .qt-member-nav button:hover,
+body.qt-member-active .qt-member-nav button.active{
+  border:1.8px solid var(--qt-outline-dark)!important;
+  box-shadow:inset 0 0 0 1px #68418f18!important;
+}
+body.qt-member-active .qt-mobile-nav button{
+  outline:1px solid transparent;
+}
+body.qt-member-active .qt-mobile-nav button.active{
+  outline-color:#b294cf;
+  outline-offset:-2px;
+  border-radius:10px;
+}
+/* On phones, keep Qué tal and the three controls on one header line. */
+@media(max-width:640px){
+  body.qt-member-active > header{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:6px!important;
+    min-height:64px!important;
+    padding:8px 9px!important;
+    box-sizing:border-box!important;
+  }
+  body.qt-member-active > header .qt-header-brand{
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    display:flex!important;
+    flex:0 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:6px!important;
+  }
+  body.qt-member-active > header .qt-header-brand > .w-10{
+    order:1!important;width:34px!important;height:34px!important;flex:0 0 34px!important;
+  }
+  body.qt-member-active > header .qt-header-brand > div:last-child{
+    order:2!important;display:block!important;min-width:0!important;text-align:left!important;
+  }
+  body.qt-member-active > header .qt-header-brand h1{font-size:16px!important;line-height:1.1!important}
+  body.qt-member-active > header .qt-header-brand p{display:none!important}
+  body.qt-member-active > header .qt-header-actions{
+    position:static!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    margin:0!important;
+    padding:0!important;
+    justify-content:flex-end!important;
+    align-items:center!important;
+    gap:6px!important;
+  }
+  body.qt-member-active .qt-header-create,
+  body.qt-member-active .qt-mode-button{
+    width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important;
+    padding:0!important;border-radius:50%!important;
+  }
+  body.qt-member-active .qt-header-create span{display:none!important}
+  body.qt-member-active .qt-mode-button span{font-size:7px!important}
+  body.qt-member-active > header .qt-header-actions select{
+    width:91px!important;min-width:91px!important;max-width:91px!important;
+    padding:8px 18px 8px 6px!important;font-size:9px!important;
+  }
+}
+@media(max-width:360px){
+  body.qt-member-active > header .qt-header-brand h1{font-size:14px!important}
+  body.qt-member-active > header .qt-header-brand > .w-10{width:30px!important;height:30px!important;flex-basis:30px!important}
+  body.qt-member-active .qt-header-create,body.qt-member-active .qt-mode-button{width:31px!important;height:31px!important;min-width:31px!important;flex-basis:31px!important}
+  body.qt-member-active > header .qt-header-actions select{width:82px!important;min-width:82px!important;max-width:82px!important}
+}
+</style>
+
+<style>
+/* Final desktop sidebar treatment: clean, Facebook-style vertical navigation */
+@media (min-width:900px){
+  body.qt-member-active .qt-member-sidebar{background:#fff!important;border-right:1px solid #eee7f5!important;padding:22px 14px!important}
+  body.qt-member-active .qt-member-nav{gap:5px!important}
+  body.qt-member-active .qt-member-nav button{
+    background:transparent!important;
+    border:1px solid transparent!important;
+    border-radius:13px!important;
+    color:#51465f!important;
+    padding:12px 15px!important;
+    box-shadow:none!important;
+  }
+  body.qt-member-active .qt-member-nav button i{color:#7540c8!important}
+  body.qt-member-active .qt-member-nav button:hover,
+  body.qt-member-active .qt-member-nav button.active{
+    background:#f1eafa!important;
+    border-color:transparent!important;
+    color:#6332ad!important;
+  }
+  body.qt-member-active .qt-member-nav button.active i{color:#6332ad!important}
+  body.qt-member-active .qt-member-create{
+    margin-top:24px!important;
+    min-height:48px!important;
+    background:linear-gradient(100deg,#7439df,#a52be0)!important;
+    border:0!important;
+    border-radius:13px!important;
+    color:#fff!important;
+    box-shadow:0 5px 14px #7c3aed25!important;
+  }
+  body.qt-member-active .qt-member-create i{color:#fff!important}
+}
+</style>
+
+<style>
+/* Final requested home layout refinements */
+:root {
+  --qt-logo-gradient: linear-gradient(135deg, #12cde7 0%, #2875ed 49%, #8628ed 100%);
+  --qt-home-card-border: #c9b8d8;
+}
+/* Preserve the exact cyan-blue-purple logo tile and a black lightning bolt. */
+body.qt-member-active > header .qt-brand-refresh,
+body.qt-member-active > header .qt-header-brand > .w-10 {
+  background: var(--qt-logo-gradient) !important;
+  border: 0 !important;
+}
+body.qt-member-active > header .qt-brand-refresh i {
+  color: #050509 !important;
+  -webkit-text-fill-color: #050509 !important;
+  text-shadow: none !important;
+}
+/* Remove the vertical divider between desktop navigation and the page. */
+@media (min-width: 900px) {
+  body.qt-member-active .qt-member-sidebar {
+    border-right: 0 !important;
+    box-shadow: none !important;
+  }
+  body.qt-member-active .qt-member-nav button {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  /* Only the selected page gets a clear, softly shaded rectangular tile. */
+  body.qt-member-active .qt-member-nav button.active {
+    background: #eee6f7 !important;
+    border: 1.5px solid #76509a !important;
+    color: #57317f !important;
+    box-shadow: inset 0 0 0 1px #76509a18 !important;
+  }
+  body.qt-member-active .qt-member-nav button:not(.active):hover {
+    background: #f8f5fb !important;
+    border: 0 !important;
+  }
+}
+/* Slightly stronger outlines around the home panels and individual posts. */
+body.qt-member-active #view-home > div {
+  border-color: var(--qt-home-card-border) !important;
+  box-shadow: 0 3px 14px rgba(55, 31, 78, .055) !important;
+}
+body.qt-member-active #view-home #qt-story-list > div {
+  border-color: #cbb9dc !important;
+}
+body.qt-member-active #view-home textarea,
+body.qt-member-active #view-home input:not([type="file"]),
+body.qt-member-active #view-home #qt-story-list button {
+  border-color: #c8b5d9 !important;
+}
+/* Keep the same stronger card edges, with dark surfaces in dark mode. */
+body.qt-member-active.qt-dark-mode #view-home > div,
+body.qt-member-active.qt-dark-mode #view-home #qt-story-list > div {
+  border-color: #59436b !important;
+}
+body.qt-member-active.qt-dark-mode #view-home textarea,
+body.qt-member-active.qt-dark-mode #view-home input:not([type="file"]) {
+  border-color: #765a8c !important;
+}
+</style>
+
+<style id="qt-navigation-hover-refinement">
+/* Navigation hover/focus should gently lift from the current theme, never flash white. */
+@media (min-width: 900px) {
+  body.qt-member-active .qt-member-nav button:not(.active):hover,
+  body.qt-member-active .qt-member-nav button:not(.active):focus,
+  body.qt-member-active .qt-member-nav button:not(.active):focus-visible {
+    background: #f1edf6 !important;
+    color: #563477 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  body.qt-member-active .qt-member-nav button:not(.active):hover i,
+  body.qt-member-active .qt-member-nav button:not(.active):focus i,
+  body.qt-member-active .qt-member-nav button:not(.active):focus-visible i {
+    color: #7540c8 !important;
+  }
+
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):hover,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):focus,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):focus-visible {
+    background: #30263a !important;
+    color: #f7efff !important;
+    border-color: #493653 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):hover i,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):focus i,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):focus-visible i {
+    color: #e5a6f1 !important;
+  }
+
+  /* Keep the selected destination distinct from the hover treatment. */
+  body.qt-member-active .qt-member-nav button.active,
+  body.qt-member-active .qt-member-nav button.active:hover,
+  body.qt-member-active .qt-member-nav button.active:focus {
+    background: #eee6f7 !important;
+    color: #57317f !important;
+    border: 1.5px solid #76509a !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active:hover,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active:focus {
+    background: #493454 !important;
+    color: #fff5ff !important;
+    border: 1.5px solid #a66ac0 !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active i {
+    color: #f0b8f6 !important;
+  }
+}
+</style>
+
+
+<style id="qt-final-navigation-state-v4">
+/* Theme preference: v3 key starts clean in light mode on first use, then remembers the user's choice. */
+@media (min-width: 900px) {
+  body.qt-member-active.qt-dark-mode .qt-member-nav button {
+    background: transparent !important;
+    color: #f3eaf8 !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):hover,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):focus,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active):focus-visible {
+    background: #30263a !important;
+    color: #f7efff !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-nav button:not(.active) i {
+    color: #d69bea !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active:hover,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active:focus,
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active:focus-visible {
+    background: #493454 !important;
+    color: #fff5ff !important;
+    border: 1.5px solid #a66ac0 !important;
+    box-shadow: inset 0 0 0 1px #a66ac033 !important;
+    outline: none !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-nav button.active i {
+    color: #f0b8f6 !important;
+  }
+
+  /* The Create action is the sole permanently outlined, unselected navigation action. */
+  body.qt-member-active.qt-dark-mode .qt-member-create {
+    background: transparent !important;
+    color: #f5eafa !important;
+    border: 1px solid #795a91 !important;
+    box-shadow: none !important;
+  }
+  body.qt-member-active.qt-dark-mode .qt-member-create:hover,
+  body.qt-member-active.qt-dark-mode .qt-member-create:focus-visible {
+    background: #30263a !important;
+    color: #fff !important;
+    border-color: #a66ac0 !important;
+  }
+}
+</style>
+
+<style id="qt-messaging-layout-v6">
+.qt-chat-layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);height:100vh;min-height:560px;background:var(--qt-chat-bg,#17111f)}
+.qt-chat-sidebar{display:flex;flex-direction:column;min-width:0;padding:20px 14px;border-right:1px solid #55445f;overflow:hidden}
+.qt-chat-sidebar .qt-messages-list{overflow:auto;min-height:0;flex:1}
+.qt-chat-sidebar .qt-messages-person{display:flex;align-items:center;gap:10px}
+.qt-chat-sidebar .qt-current-chat{background:#493454!important;border:1px solid #a66ac0!important}
+.qt-chat-layout>.qt-chat-screen{height:100%;min-height:0}
+.qt-chat-header{display:flex;align-items:center;gap:10px}
+.qt-chat-header .qt-icon[aria-label="Voice call"],.qt-chat-header .qt-icon[aria-label="Video call"]{margin-left:auto}
+.qt-chat-header .qt-icon[aria-label="Video call"]{margin-left:0}
+.qt-new-message-dialog{width:min(560px,calc(100vw - 28px));max-height:min(78vh,720px);padding:0;border:0;border-radius:22px;background:#fff;color:#241b2d;box-shadow:0 18px 70px #0006}
+.qt-new-message-dialog::backdrop{background:#1d2026bb}
+.qt-new-message-head{display:flex;align-items:center;justify-content:center;padding:18px;border-bottom:1px solid #e5e1e9;position:relative}
+.qt-new-message-head button{position:absolute;right:16px;top:10px;border:0;background:transparent;font-size:28px;color:inherit}
+.qt-new-message-dialog>.qt-messages-search{width:calc(100% - 32px);margin:14px 16px}
+.qt-new-message-list{max-height:52vh;overflow:auto;padding:0 16px}
+.qt-new-message-person{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px;border:0;border-radius:12px;background:transparent;color:#241b2d}
+.qt-new-message-person:hover{background:#f1edf6}
+.qt-new-message-footer{padding:14px 16px;border-top:1px solid #e5e1e9}
+@media(max-width:700px){
+ .qt-messages-heading .qt-new-chat-btn{position:fixed;right:20px;bottom:86px;z-index:10020;width:58px;height:58px;box-shadow:0 5px 22px #0004}
+ .qt-chat-layout{display:block;height:100dvh;min-height:0}
+ .qt-chat-sidebar{display:none}
+ .qt-chat-layout>.qt-chat-screen{height:100dvh}
+ .qt-chat-header .qt-icon[aria-label="Voice call"],.qt-chat-header .qt-icon[aria-label="Video call"]{width:36px;height:36px}
+}
+</style>
+
 </body>
 </html>
