@@ -763,7 +763,6 @@ body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-pi
         <!-- Global Language Selector Dropdown -->
         <div class="flex items-center space-x-3 qt-header-actions">
             <button type="button" class="qt-header-create" onclick="qtCreatePost()" aria-label="Create a post"><i class="fa-solid fa-plus"></i><span>Create</span></button>
-            <div class="qt-mode-wrap"><button type="button" id="qt-mode-button" class="qt-mode-button" aria-haspopup="true" aria-expanded="false" title="Choose appearance"><i class="fa-solid fa-circle-half-stroke"></i><span>Mode</span></button><div id="qt-mode-menu" class="qt-mode-menu" hidden><button type="button" data-qt-mode="light"><i class="fa-regular fa-sun"></i> Light theme</button><button type="button" data-qt-mode="dark"><i class="fa-regular fa-moon"></i> Dark theme</button></div></div>
             <div class="relative">
                 <select id="global-lang-select" onchange="changeLanguage(this.value)" class="bg-zinc-900 border border-zinc-700 hover:border-neoncian text-xs font-bold text-white rounded-xl px-3.5 py-2 focus:outline-none transition cursor-pointer appearance-none pr-8">
                     <option value="tr">🇹🇷 Türkçe (N'aber)</option>
@@ -793,6 +792,7 @@ body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-pi
         <button type="button" data-qt-nav="notifications" onclick="qtNavigate('notifications')"><i class="fa-regular fa-bell"></i> Notifications</button>
         <button type="button" data-qt-nav="messages" onclick="qtNavigate('messages')"><i class="fa-regular fa-paper-plane"></i> Messages</button>
         <button type="button" data-qt-nav="profile" onclick="qtNavigate('profile')"><i class="fa-regular fa-user"></i> Profile</button>
+        <button type="button" data-qt-nav="settings" onclick="qtNavigate('settings')"><i class="fa-solid fa-gear"></i> Settings</button>
         <button type="button" class="qt-member-create" onclick="qtCreatePost()"><i class="fa-solid fa-plus"></i> Create</button>
       </nav>
     </aside>
@@ -804,6 +804,7 @@ body.qt-member-active:not(.qt-dark-mode) #qt-social-panel.qt-conversation .qt-pi
       <button type="button" data-qt-nav="notifications" onclick="qtNavigate('notifications')"><i class="fa-regular fa-bell"></i>Alerts</button>
       <button type="button" data-qt-nav="messages" onclick="qtNavigate('messages')"><i class="fa-regular fa-paper-plane"></i>Chat</button>
       <button type="button" data-qt-nav="profile" onclick="qtNavigate('profile')"><i class="fa-regular fa-user"></i>Profile</button>
+      <button type="button" data-qt-nav="settings" onclick="qtNavigate('settings')"><i class="fa-solid fa-gear"></i>Settings</button>
     </nav>
 
     <!-- Main Container: Registration / Onboarding / Platform -->
@@ -1498,11 +1499,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')qtCloseStoryChooser(
         }else if(destination==='search'){
           qtSetActiveNav('search');qtOpenPanel('people');
         }else if(destination==='notifications'){
-          qtSetActiveNav('notifications');qtOpenPanel('requests');
+          qtSetActiveNav('notifications');qtOpenPanel('notifications');
         }else if(destination==='messages'){
           qtSetActiveNav('messages');qtOpenPanel('chats');
         }else if(destination==='profile'){
           qtSetActiveNav('profile');qtOpenPanel('me');
+        }else if(destination==='settings'){
+          qtSetActiveNav('settings');qtOpenPanel('settings');
         }
       }
       function qtCreatePost(){
@@ -2032,19 +2035,11 @@ function openReelsFromHome() {
         const qtSocialBody = () => document.getElementById('qt-social-body');
         const qtSocialMsg = (s='') => { document.getElementById('qt-social-message').textContent = s; };
         let qtCurrentPanel = null;
-        const qtThemeKey='qt-social-theme-v1';
-        const qtTheme=()=>{try{return localStorage.getItem(qtThemeKey)||'neon';}catch{return 'neon';}};
         function qtApplyTheme(){
+          document.body.classList.add('qt-dark-mode');
           const panel=document.getElementById('qt-social-panel');
-          panel.classList.remove('qt-theme-neon','qt-theme-dark','qt-theme-light');
-          panel.classList.add('qt-theme-'+qtTheme());
-        }
-        function qtThemePicker(){
-          const wrap=el('label','qt-theme-picker','Background theme: ');
-          const select=el('select');select.setAttribute('aria-label','Chat and People background theme');
-          [['neon','Neon purple & black'],['dark','Dark'],['light','White']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;select.append(o);});
-          select.value=qtTheme();select.onchange=()=>{try{localStorage.setItem(qtThemeKey,select.value);}catch{}qtApplyTheme();};
-          wrap.append(select);return wrap;
+          panel.classList.remove('qt-theme-neon','qt-theme-light');
+          panel.classList.add('qt-theme-dark');
         }
         // Ephemeral Supabase Realtime presence and typing. Never claim a user is offline
         // when presence cannot be established. No extra database table is required.
@@ -2261,7 +2256,7 @@ function openReelsFromHome() {
           document.getElementById('qt-social-panel').classList.remove('hidden');
           document.querySelectorAll('#community-videos video:not(.qt-preview-frame)').forEach(v=>v.dispatchEvent(new Event('qt-stop-video')));
           qtSocialBody().replaceChildren();qtSocialMsg('');
-          document.getElementById('qt-social-title').textContent=({me:'My Profile',user:'Member Profile',people:'Discover People',chats:'Qué tal Chat',chat:'Conversation',chatinfo:'Contact info',requests:'Message Requests',statuses:'Status Updates'})[type]||'Qué tal';
+          document.getElementById('qt-social-title').textContent=({me:'My Profile',user:'Member Profile',people:'Discover People',chats:'Qué tal Chat',chat:'Conversation',chatinfo:'Contact info',requests:'Message Requests',notifications:'Notifications',settings:'Settings',statuses:'Status Updates'})[type]||'Qué tal';
           try {
             if(type==='me') await qtShowMyProfile();
             if(type==='user') await qtShowUserProfile(uid);
@@ -2270,6 +2265,8 @@ function openReelsFromHome() {
             if(type==='chat') await qtShowConversation(uid);
             if(type==='chatinfo') await qtShowChatInfo(uid);
             if(type==='requests') await qtShowRequests();
+            if(type==='notifications') await qtShowNotifications();
+            if(type==='settings') await qtShowSettings();
             if(type==='statuses') await qtShowStatuses();
           } catch(e){qtSocialMsg('Member features are not configured yet: '+(e.message||e));}
         }
@@ -2462,6 +2459,46 @@ function openReelsFromHome() {
               qtBtn('View profile',()=>qtOpenPanel('user',r.sender_id),true)));
             body.append(card);}
         }
+        async function qtShowSettings(){
+          const body=qtSocialBody();body.replaceChildren();
+          const account=el('section','qt-social-card');
+          account.append(el('h3','font-bold text-lg','Account'));
+          account.append(el('p','qt-social-mini','Signed in as '+(activeUser.email||activeUser.user_metadata?.username||'Qué tal member')));
+          account.append(qtBtn('Open my profile',()=>qtOpenPanel('me'),true));
+          const appearance=el('section','qt-social-card');
+          appearance.append(el('h3','font-bold text-lg','Appearance'));
+          appearance.append(el('p','qt-social-mini','Qué tal uses permanent Dark Mode. Appearance switching is disabled.'));
+          const alerts=el('section','qt-social-card');
+          alerts.append(el('h3','font-bold text-lg','Notifications'));
+          const permission=('Notification' in window)?Notification.permission:'unsupported';
+          const alertText=permission==='granted'?'Browser notification permission is enabled.':permission==='denied'?'Browser notifications are blocked in browser settings.':'Browser notification permission has not been granted.';
+          alerts.append(el('p','qt-social-mini',alertText));
+          if(permission!=='granted')alerts.append(qtBtn('Enable browser alerts',qtEnableNotifications));
+          alerts.append(qtBtn('Open notifications',()=>qtOpenPanel('notifications'),true));
+          const privacy=el('section','qt-social-card');
+          privacy.append(el('h3','font-bold text-lg','Privacy and safety'));
+          privacy.append(el('p','qt-social-mini','Manage member interactions from member profiles using Message Request, Block member and Report member.'));
+          body.append(account,appearance,alerts,privacy);
+        }
+        async function qtShowNotifications(){
+          const body=qtSocialBody();body.replaceChildren();
+          const card=el('section','qt-social-card');
+          card.append(el('strong','', 'Your notifications'));
+          const supported=('Notification' in window)&&('serviceWorker' in navigator)&&('PushManager' in window)&&window.isSecureContext;
+          const permission=('Notification' in window)?Notification.permission:'unsupported';
+          let message="You are all caught up. New activity notifications will appear here when the activity feed is connected.";
+          if(permission==='granted'&&localStorage.getItem('qt-notify-opt-in')==='1'){
+            message='Browser alerts are enabled for new messages and message requests. Your activity feed is currently empty.';
+          }else if(permission==='denied'){
+            message='Browser notifications are blocked in your browser settings. You can change this permission in the site settings.';
+          }else if(!supported){
+            message='Browser push alerts are not available in this browser or on this local file. Open Qué tal through its secure HTTPS website to enable them.';
+          }
+          card.append(el('p','qt-social-mini',message));
+          if(supported&&permission!=='granted')card.append(qtBtn('Enable browser alerts',qtEnableNotifications));
+          card.append(qtBtn('View message requests',()=>qtOpenPanel('requests'),true));
+          body.append(card);
+        }
         async function qtRespondRequest(id,status){
           const {error}=await sb.from('qt_message_requests').update({status}).eq('id',id).eq('recipient_id',activeUser.id);
           if(error)qtSocialMsg(error.message);else {await qtRefreshRequestBadge();qtOpenPanel('requests');}
@@ -2564,7 +2601,7 @@ const post=async(message,target=rId)=>{
           const block=async()=>{const blocked=await qtBlocked(other);if(!confirm((blocked?'Unblock ':'Block ')+name+'?'))return;const result=blocked?await sb.from('qt_blocks').delete().eq('blocker_id',activeUser.id).eq('blocked_id',other):await sb.from('qt_blocks').insert({blocker_id:activeUser.id,blocked_id:other});if(result.error)throw result.error;mediaStatus.textContent=blocked?'Member unblocked':'Member blocked';if(!blocked)qtOpenPanel('chats');};
           const report=()=>{const reason=prompt('Why are you reporting this member?');if(reason===null)return;if(reason.trim().length<5){mediaStatus.textContent='Please give a short explanation.';return;}return sb.from('qt_reports').insert({reporter_id:activeUser.id,reported_user_id:other,reason:reason.trim().slice(0,500)}).then(({error})=>{if(error)throw error;mediaStatus.textContent='Report submitted privately for review.';});};
           const more=()=>{popup.replaceChildren(action('Report',report),action('Block / unblock',block),action('Refresh messages',refresh),action('Back to menu',()=>menu(true)));popup.classList.remove('hidden');};
-          const menu=(force=false)=>{if(force!==true&&!popup.classList.contains('hidden')){closeMenu();return;}popup.replaceChildren(action('View contact',infoOpen),action('Search',()=>{const q=prompt('Search messages');if(q){const found=Array.from(list.children).find(n=>n.textContent.toLowerCase().includes(q.toLowerCase()));if(found)found.scrollIntoView({block:'center'});else mediaStatus.textContent='No matching loaded messages.';}}),action('Media, links and docs',infoOpen),action('Chat theme',()=>{tray.replaceChildren(qtThemePicker());tray.classList.remove('hidden');}),action('More ›',more));popup.classList.remove('hidden');};
+          const menu=(force=false)=>{if(force!==true&&!popup.classList.contains('hidden')){closeMenu();return;}popup.replaceChildren(action('View contact',infoOpen),action('Search',()=>{const q=prompt('Search messages');if(q){const found=Array.from(list.children).find(n=>n.textContent.toLowerCase().includes(q.toLowerCase()));if(found)found.scrollIntoView({block:'center'});else mediaStatus.textContent='No matching loaded messages.';}}),action('Media, links and docs',infoOpen),action('More ›',more));popup.classList.remove('hidden');};
           box.addEventListener('pointerdown',e=>{if(!header.contains(e.target))closeMenu();});
           const normalHeader=()=>{delete header.dataset.selecting;list.querySelectorAll('.qt-selected').forEach(n=>n.classList.remove('qt-selected'));const avatarButton=el('button','qt-avatar-button');avatarButton.type='button';avatarButton.setAttribute('aria-label','Open profile picture');avatarButton.append(qtAvatar(profile,name));avatarButton.onclick=photoOpen;identity.onclick=infoOpen;identity.setAttribute('role','button');identity.tabIndex=0;identity.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();infoOpen();}};header.replaceChildren(icon('arrow-left','All chats',qtBack),avatarButton,identity,icon('ellipsis-vertical','More options',()=>menu()),popup);closeMenu();};normalHeader();
           const selectMessage=(m,bubble)=>{window.getSelection()?.removeAllRanges();list.querySelectorAll('.qt-selected').forEach(n=>n.classList.remove('qt-selected'));bubble.classList.add('qt-selected');header.dataset.selecting='1';header.replaceChildren(icon('arrow-left','Cancel selection',normalHeader),el('strong','','1'),icon('copy','Copy',async()=>{try{await navigator.clipboard.writeText(m.body);normalHeader();}catch(e){mediaStatus.textContent=e.message;}}),icon('share','Forward',async()=>{const {data,error}=await sb.from('qt_message_requests').select('id,sender_id,recipient_id').eq('status','accepted').or(`sender_id.eq.${activeUser.id},recipient_id.eq.${activeUser.id}`);if(error){mediaStatus.textContent=error.message;return;}tray.replaceChildren(el('strong','','Forward to'));tray.classList.remove('hidden');for(const r of data||[]){const p=await qtReadProfile(r.sender_id===activeUser.id?r.recipient_id:r.sender_id);tray.append(qtBtn(p?.display_name||'Member',async()=>{try{await post(m.body,r.id);tray.classList.add('hidden');normalHeader();mediaStatus.textContent='Forwarded';}catch(e){mediaStatus.textContent=e.message;}},true));}}),icon('trash','Delete',()=>{tray.replaceChildren();tray.classList.remove('hidden');tray.append(qtBtn('Delete for me (this device)',()=>{localStorage.setItem('qt-hidden:'+activeUser.id+':'+m.id,'1');bubble.parentElement.remove();normalHeader();tray.classList.add('hidden');},true));if(m.sender_id===activeUser.id)tray.append(qtBtn('Delete for everyone',async()=>{if(!confirm('Delete this message for everyone?'))return;const {data,error}=await sb.from('qt_messages').delete().eq('id',m.id).eq('sender_id',activeUser.id).select('id');if(error||!data?.length){mediaStatus.textContent=error?.message||'Server does not permit deletion.';return;}notify();await refresh();normalHeader();tray.classList.add('hidden');},true));}));};
@@ -3306,38 +3343,7 @@ body.qt-member-active .qt-member-create:hover{filter:brightness(1.06)}
 }
 </style>
 <script>
-(function initQtAppearancePicker(){
-  const body=document.body;
-  const button=document.getElementById('qt-mode-button');
-  const menu=document.getElementById('qt-mode-menu');
-  if(!button||!menu)return;
-  const apply=(mode)=>{
-    const dark=mode==='dark';
-    body.classList.toggle('qt-dark-mode',dark);
-    try{localStorage.setItem('qt-member-mode-v4',dark?'dark':'light');}catch(e){}
-    button.setAttribute('aria-label',dark?'Mode: dark theme':'Mode: light theme');
-    menu.querySelectorAll('[data-qt-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.qtMode===mode)));
-  };
-  let saved='dark';
-  try{saved=localStorage.getItem('qt-member-mode-v4')||'dark';}catch(e){}
-  apply(saved);
-  button.addEventListener('click',()=>{
-    const open=menu.hidden;
-    menu.hidden=!open;
-    button.setAttribute('aria-expanded',String(open));
-  });
-  menu.querySelectorAll('[data-qt-mode]').forEach(item=>item.addEventListener('click',()=>{
-    apply(item.dataset.qtMode);
-    menu.hidden=true;
-    button.setAttribute('aria-expanded','false');
-  }));
-  document.addEventListener('click',event=>{
-    if(!event.target.closest('.qt-mode-wrap')){menu.hidden=true;button.setAttribute('aria-expanded','false');}
-  });
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){menu.hidden=true;button.setAttribute('aria-expanded','false');}
-  });
-})();
+document.body.classList.add('qt-dark-mode');
 </script>
 
 
@@ -3858,6 +3864,227 @@ body.qt-member-active.qt-dark-mode #view-home input:not([type="file"]) {
  .qt-chat-sidebar{display:none}
  .qt-chat-layout>.qt-chat-screen{height:100dvh}
  .qt-chat-header .qt-icon[aria-label="Voice call"],.qt-chat-header .qt-icon[aria-label="Video call"]{width:36px;height:36px}
+}
+</style>
+
+
+<!-- Qué tal permanent dark appearance: one consistent palette across all member screens. -->
+<style id="qt-permanent-dark-v1">
+:root {
+  color-scheme: dark;
+  --qt-dark-bg: #08070d;
+  --qt-dark-surface: #15111d;
+  --qt-dark-raised: #20182a;
+  --qt-dark-border: #493454;
+  --qt-dark-text: #f7f1fb;
+  --qt-dark-muted: #c4b6ce;
+  --qt-dark-purple: #9b5de5;
+  --qt-dark-cyan: #20c9e8;
+  --qt-dark-pink: #ed5acb;
+  --qt-dark-gradient: linear-gradient(110deg,#08a8bd 0%,#3265bd 31%,#6518b8 64%,#b72c98 100%);
+}
+html, body { background: var(--qt-dark-bg) !important; color: var(--qt-dark-text); }
+body.qt-member-active {
+  background: var(--qt-dark-bg) !important;
+  color: var(--qt-dark-text) !important;
+}
+body.qt-member-active > header,
+body.qt-member-active .qt-member-sidebar,
+body.qt-member-active .qt-mobile-nav {
+  background: #100c17 !important;
+  color: var(--qt-dark-text) !important;
+  border-color: var(--qt-dark-border) !important;
+}
+body.qt-member-active > header h1 { color: #e7b5f2 !important; }
+body.qt-member-active > header p,
+body.qt-member-active .qt-member-nav button,
+body.qt-member-active .qt-mobile-nav button { color: #eee5f3 !important; }
+body.qt-member-active .qt-member-nav button i,
+body.qt-member-active .qt-mobile-nav button i { color: #d18adf !important; }
+body.qt-member-active .qt-member-nav button.active,
+body.qt-member-active .qt-mobile-nav button.active {
+  background: #382642 !important;
+  color: #fff !important;
+  border: 1px solid #9862ad !important;
+}
+body.qt-member-active .qt-header-create,
+body.qt-member-active .qt-member-create,
+body.qt-member-active #view-home button[type="submit"] {
+  background: var(--qt-dark-gradient) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+body.qt-member-active > header select,
+body.qt-member-active #view-home input:not([type=file]),
+body.qt-member-active #view-home textarea,
+body.qt-member-active #view-feed input,
+body.qt-member-active #view-feed textarea,
+body.qt-member-active #view-feed select {
+  background: #211a2a !important;
+  color: #fff !important;
+  border-color: #705487 !important;
+}
+body.qt-member-active #view-home,
+body.qt-member-active #view-feed { color: var(--qt-dark-text) !important; }
+body.qt-member-active #view-home > div,
+body.qt-member-active .qt-friends-stories,
+body.qt-member-active #view-home #qt-story-list > div,
+body.qt-member-active #view-home #qt-story-list > div > div,
+body.qt-member-active #view-home #qt-story-list > div > section {
+  background: var(--qt-dark-surface) !important;
+  background-image: none !important;
+  color: var(--qt-dark-text) !important;
+  border-color: var(--qt-dark-border) !important;
+  box-shadow: 0 3px 18px #0005 !important;
+}
+body.qt-member-active #view-home h2,
+body.qt-member-active #view-home h3,
+body.qt-member-active #view-home h4,
+body.qt-member-active #view-home strong,
+body.qt-member-active #view-home #qt-story-list span,
+body.qt-member-active #view-home #qt-story-list p {
+  color: var(--qt-dark-text) !important;
+}
+body.qt-member-active #view-home p,
+body.qt-member-active .qt-friends-stories-heading span { color: var(--qt-dark-muted) !important; }
+body.qt-member-active .qt-story-circle { color: var(--qt-dark-text) !important; }
+body.qt-member-active .qt-story-circle-avatar img,
+body.qt-member-active .qt-story-circle-avatar .qt-story-initial,
+body.qt-member-active .qt-story-circle-own .qt-story-circle-avatar i {
+  background: #211a2a !important;
+  color: #edb8f1 !important;
+  border-color: #100c17 !important;
+}
+body.qt-member-active #qt-social-panel,
+body.qt-member-active #qt-social-panel.qt-theme-neon,
+body.qt-member-active #qt-social-panel.qt-theme-dark,
+body.qt-member-active #qt-social-panel.qt-theme-light,
+body.qt-member-active #qt-social-panel.qt-messages-home,
+body.qt-member-active #qt-social-panel.qt-conversation {
+  background: var(--qt-dark-bg) !important;
+  background-image: none !important;
+  color: var(--qt-dark-text) !important;
+}
+body.qt-member-active #qt-social-panel .qt-social-inner,
+body.qt-member-active #qt-social-panel .qt-chat-screen,
+body.qt-member-active #qt-social-panel .qt-chat-header,
+body.qt-member-active #qt-social-panel .qt-messages-layout,
+body.qt-member-active #qt-social-panel .qt-messages-sidebar,
+body.qt-member-active #qt-social-panel .qt-chat-sidebar,
+body.qt-member-active #qt-social-panel .qt-chat-layout {
+  background: var(--qt-dark-bg) !important;
+  color: var(--qt-dark-text) !important;
+}
+body.qt-member-active #qt-social-panel .qt-social-card,
+body.qt-member-active #qt-social-panel .qt-chat-item,
+body.qt-member-active #qt-social-panel .qt-chat-messages,
+body.qt-member-active #qt-social-panel .qt-status-item,
+body.qt-member-active #qt-social-panel .qt-messages-person,
+body.qt-member-active #qt-social-panel .qt-messages-empty-state,
+body.qt-member-active #qt-social-panel .qt-tray {
+  background: var(--qt-dark-surface) !important;
+  color: var(--qt-dark-text) !important;
+  border-color: var(--qt-dark-border) !important;
+}
+body.qt-member-active #qt-social-panel input,
+body.qt-member-active #qt-social-panel textarea,
+body.qt-member-active #qt-social-panel select,
+body.qt-member-active #qt-social-panel .qt-messages-search {
+  background: #211a2a !important;
+  color: #fff !important;
+  border-color: #705487 !important;
+}
+body.qt-member-active #qt-social-panel .qt-social-mini,
+body.qt-member-active #qt-social-panel .qt-chat-preview,
+body.qt-member-active #qt-social-panel .qt-chat-status,
+body.qt-member-active #qt-social-panel .qt-voice-indicator,
+body.qt-member-active #qt-social-panel .qt-messages-section-title,
+body.qt-member-active #qt-social-panel .qt-messages-empty-state p {
+  color: var(--qt-dark-muted) !important;
+}
+body.qt-member-active #qt-social-panel .qt-messages-account,
+body.qt-member-active #qt-social-panel .qt-messages-person .qt-chat-name,
+body.qt-member-active #qt-social-panel .qt-messages-empty-state h2 {
+  color: var(--qt-dark-text) !important;
+}
+body.qt-member-active #qt-social-panel .qt-messages-person:hover,
+body.qt-member-active #qt-social-panel .qt-messages-person.qt-unread,
+body.qt-member-active #qt-social-panel .qt-chat-popup {
+  background: #30243b !important;
+  color: #fff !important;
+  border-color: #705487 !important;
+}
+body.qt-member-active #qt-social-panel .qt-chat-popup button { color: #fff !important; }
+body.qt-member-active #qt-social-panel .qt-mine .qt-message-bubble {
+  background: #6940a0 !important; color: #fff !important;
+}
+body.qt-member-active #qt-social-panel .qt-theirs .qt-message-bubble {
+  background: #352b40 !important; color: #fff !important;
+}
+body.qt-member-active #qt-social-panel .qt-pill { background: #30243b !important; }
+body.qt-member-active #qt-social-panel .qt-social-secondary,
+body.qt-member-active #qt-social-panel .qt-notification-btn,
+body.qt-member-active #qt-social-panel .qt-media-controls button {
+  background: #382943 !important; color: #f7eaff !important; border-color: #795a91 !important;
+}
+body.qt-member-active .qt-messages-layout,
+body.qt-member-active .qt-messages-sidebar,
+body.qt-member-active .qt-messages-empty-state,
+body.qt-member-active .qt-chat-layout,
+body.qt-member-active .qt-chat-sidebar {
+  background: var(--qt-dark-bg) !important; color: var(--qt-dark-text) !important;
+}
+body.qt-member-active .qt-messages-person,
+body.qt-member-active .qt-new-message-person {
+  color: var(--qt-dark-text) !important; background: transparent !important;
+}
+body.qt-member-active .qt-messages-person:hover,
+body.qt-member-active .qt-messages-person.qt-unread,
+body.qt-member-active .qt-new-message-person:hover {
+  background: #30243b !important;
+}
+body.qt-member-active .qt-new-message-dialog {
+  background: var(--qt-dark-surface) !important;
+  color: var(--qt-dark-text) !important;
+  border: 1px solid var(--qt-dark-border) !important;
+}
+body.qt-member-active .qt-new-message-head { border-color: var(--qt-dark-border) !important; }
+body.qt-member-active .qt-new-message-person { color: var(--qt-dark-text) !important; }
+body.qt-member-active .qt-new-message-footer { border-color: var(--qt-dark-border) !important; }
+body.qt-member-active .qt-photo-dialog { background: #08070d !important; color: #fff !important; }
+body.qt-member-active .qt-story-chooser-panel { background: var(--qt-dark-surface) !important; color: #fff !important; }
+body.qt-member-active .qt-story-chooser-panel h3 { color: #fff !important; }
+body.qt-member-active .qt-member-create { background: transparent !important; border: 1px solid #795a91 !important; color: #f5eafa !important; }
+body.qt-member-active .qt-member-create:hover { background: #30243b !important; }
+</style>
+
+<script>
+// Qué tal now uses one permanent dark appearance; no theme preference or toggle is needed.
+document.documentElement.classList.add("dark");
+document.body.classList.add("qt-dark-mode");
+</script>
+
+
+<!-- Final dark-mode contrast corrections from local screen review -->
+<style id="qt-dark-contrast-fixes-v2">
+body.qt-member-active.qt-dark-mode #view-feed .qt-feed-intro {
+  background: #211a2a !important;
+  background-image: none !important;
+  color: #f7f1fb !important;
+  border-color: #493654 !important;
+}
+body.qt-member-active.qt-dark-mode #view-feed .qt-feed-intro p { color: #e7dced !important; }
+body.qt-member-active.qt-dark-mode #view-feed .qt-feed-intro p:first-child { color: #ffffff !important; }
+body.qt-member-active.qt-dark-mode #view-feed .qt-feed-upload { color: #ffffff !important; }
+body.qt-member-active.qt-dark-mode #view-feed .text-glow-cyan,
+body.qt-member-active.qt-dark-mode #view-feed .qt-feed-list-title h3,
+body.qt-member-active.qt-dark-mode #qt-social-title,
+body.qt-member-active.qt-dark-mode #view-settings h1,
+body.qt-member-active.qt-dark-mode #view-settings h2,
+body.qt-member-active.qt-dark-mode #view-settings h3 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 0 10px #9b4dff30 !important;
 }
 </style>
 
