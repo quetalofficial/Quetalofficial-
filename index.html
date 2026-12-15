@@ -2364,7 +2364,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')qtCloseStoryChooser(
           qTagList(document.querySelector('#q-topics .q-tags'),[...tags.slice(0,4),...qTopics].slice(0,8),t=>qExplore(t,t.startsWith('#')?'tags':'topics'));
         }catch{host.replaceChildren(qButton('q-empty','Couldn’t load reels. Try again',qtLoadHomeSpotlight));}
       }
-      function showFeed() { if(activeUser)prefs21();
+      function showFeed() { if(activeUser){prefs21();qtLoadStories();}
           if (!activeUser) return;
 
 $('view-feed').style.display = 'none';          
@@ -4756,6 +4756,9 @@ photo_url: photoUrl
   const list = postHost || document.getElementById('qt-story-list');
   if (!list) return;
 
+  const request=Symbol(),viewer=activeUser?.id;
+  list.qtRequest=request;
+  const stale=()=>list.qtRequest!==request||viewer!==activeUser?.id;
   list.textContent = postHost ? 'Loading post…' : 'Loading stories...';
 
   try {
@@ -4767,7 +4770,7 @@ photo_url: photoUrl
 
     if (error) throw error;
 
-    list.replaceChildren();
+    if(stale())return;list.replaceChildren();
 
     if (!data || data.length === 0) {
       list.textContent = postHost ? 'This post is no longer available.' : 'No stories yet. Be the first to post!';
@@ -4799,7 +4802,7 @@ photo_url: photoUrl
     const reactions = ['👍', '❤️', '😂', '😮', '😢', '😡'];
 
     const authors=postHost?null:await qProfiles(data.map(p=>p.user_id));
-    for (const post of data) {
+    if(stale())return;for (const post of data) {
      let profile=authors?.get(post.user_id);
      if(postHost&&post.user_id){try{profile=await qtReadProfile(post.user_id);}catch{}}
       const item = document.createElement('div');
@@ -5201,17 +5204,12 @@ item.appendChild(reactionBar);
   }
   if(!postHost)qStoryFilter(document.querySelector('#q-types [aria-pressed=true]')?.dataset.kind||'all');
   } catch (error) {
-    console.error('Could not load stories:', error);
-    list.textContent = postHost ? 'Could not load this post. Please close it and try again.' : 'Could not load stories.';
+    if(stale())return;console.error('Could not load stories:', error);
+    list.textContent = postHost ? 'Could not load this post. Please close it and try again.' : 'Could not load stories. ';if(!postHost)list.append(qButton('act21','Retry',()=>qtLoadStories()));
   }
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', qtLoadStories, { once: true });
-} else {
-  qtLoadStories();
-}
-    </script>
+</script>
 
 
 <!-- Balanced Qué tal palette and functional appearance selector -->
@@ -7934,3 +7932,5 @@ body.qt-member-active #q-write{scroll-margin-top:106px}
 @media(max-width:400px){#community-videos .full18{right:108px}.q16 .views18{font-size:10px;padding:4px}.q16 .time18{padding:4px}}
 
 </style>
+<style>html body > main #view-registration.qt-auth-layout.hidden,html body:has(#view-onboarding:not(.hidden)) #view-registration.qt-auth-layout{display:none!important}
+body:has(#view-onboarding:not(.hidden)) > main{display:flex!important;justify-content:center!important;align-items:center!important;padding:24px!important}</style>
