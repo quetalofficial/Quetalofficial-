@@ -1868,8 +1868,17 @@ body.qt-member-active #qt-social-panel #qt-social-body .inbox21 .welcome24{backg
             }
         }
         async function signOut() {
+            try {
+                const result = await sb.auth.signOut();
+                if (result?.error) throw result.error;
+            } catch {
+                alert('Could not log out. Check your connection and try again.');
+                return;
+            }
+            if (activeUser) showLoggedOut();
+        }
+        function showLoggedOut() {
             qLeave();$('view-home').classList.add('hidden');$('view-feed').style.display='none';
-            if (sb) await sb.auth.signOut();
             activeUser = null;release23();
             qtClosePanel();
             document.body.classList.remove('qt-feed-active','qt-member-active');
@@ -1882,6 +1891,8 @@ body.qt-member-active #qt-social-panel #qt-social-body .inbox21 .welcome24{backg
             $('view-registration').removeAttribute('aria-hidden');
             $('signed-in-bar').classList.add('hidden');
             setAuthMode('login');
+            $('reg-password').value='';
+            window.scrollTo(0,0);
             msg('You are logged out.');
         }
         async function initAuth() {
@@ -1899,7 +1910,7 @@ body.qt-member-active #qt-social-panel #qt-social-body .inbox21 .welcome24{backg
                     setAuthMode('recovery');
                     msg('Enter your new password, then tap Update Password.');
                 } else if (event === 'SIGNED_OUT') {
-                    activeUser = null;release23();
+                    if (activeUser) showLoggedOut();
                 }
             });
             if (session?.user && !window.location.hash.includes('type=recovery')) await onSignedIn(session.user);
@@ -9594,7 +9605,7 @@ html body:has(#view-onboarding:not(.hidden)) header .qt-header-actions>.relative
 <style>
 #top33{display:none}
 html body.qt-member-active>header{display:none!important}
-body.qt-member-active #top33{display:flex;position:sticky;top:0;z-index:58;align-items:center;gap:18px;height:76px;padding:0 2.3%;background:#15101f;border-bottom:1px solid #42374f;color:#f6efff;font:500 14px Inter,Arial,sans-serif}
+body.qt-member-active #top33{display:flex;position:sticky;top:0;z-index:71;align-items:center;gap:18px;height:76px;padding:0 2.3%;background:#15101f;border-bottom:1px solid #42374f;color:#f6efff;font:500 14px Inter,Arial,sans-serif}
 #top33 button,#top33 label{display:flex;align-items:center;gap:9px;cursor:pointer;position:relative;white-space:nowrap}
 #top33 button:hover{color:#ecabff}
 #top33 .brand33{margin-right:auto;color:#df9ff2;font-size:19px;font-weight:800;text-align:left}
@@ -9677,7 +9688,7 @@ window.user33=p=>{
  uid=activeUser?.id;profile=p;theme();updateLang();
  avatar.firstElementChild.replaceWith(qAvatar(p,p?.display_name||activeUser?.user_metadata?.username))
 };
-new MutationObserver(()=>{if(!document.body.classList.contains('qt-member-active')){close();document.body.classList.remove('light33');uid=null}else if(uid!==activeUser?.id)user33(null)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if(!document.body.classList.contains('qt-member-active')){close();if(document.body.classList.contains('light33'))document.body.classList.remove('light33');uid=null}else if(uid!==activeUser?.id)user33(null)}).observe(document.body,{attributes:true,attributeFilter:['class']});
 lang.addEventListener('change',updateLang);updateLang();
 function place(){
  if(!pop)return;
@@ -9751,7 +9762,7 @@ for(const b of bar.querySelectorAll('[data-pop]')){
  add('','',go('profile'),'person33').append(qAvatar(profile,name),line);
  add('Account Settings','gear',go('settings'));add('Creator Studio','chart-line',go('creator'));
  add('Friends & Following','user-group',go('friends'));
- add('Switch Account','right-left',async()=>{if(confirm('Log out to sign in with another account?')){await signOut();setAuthMode('login')}});
+ add('Switch Account','right-left',async()=>{if(confirm('Log out to sign in with another account?')){await signOut()}});
  const light=document.body.classList.contains('light33');
  add('Dark Mode · '+(light?'Off':'On'),'regular fa-moon',()=>{localStorage.setItem('light33:'+activeUser.id,light?'0':'1');theme()});
  add('Log out','right-from-bracket',signOut,'exit33')
